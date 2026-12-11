@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Control DPP-01 – Data Residency: User Journeys</title>
+<style>
+    :root {
+        --db-blue: #0056b3;
+        --db-dark: #1d2d3d;
+        --bg: #f4f7fb;
+        --panel: #ffffff;
+        --muted: #57657a;
+        --line: #dfe5ee;
+        --green: #2e7d32;
+        --amber: #b7791f;
+        --red: #c62828;
+        --shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: var(--db-dark); background: var(--bg); }
+    .container { max-width: 1240px; margin: 0 auto; padding: 32px 20px 60px; }
+    .slide { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); margin-bottom: 32px; overflow: hidden; }
+    .slide-header { background: linear-gradient(90deg, var(--db-blue), #1d6fc7); color: #fff; padding: 22px 28px; }
+    .slide-header h2 { margin: 0; font-size: 1.9rem; font-weight: 700; }
+    .slide-header p { margin: 8px 0 0; opacity: 0.92; font-size: 1rem; }
+    .slide-body { padding: 26px 28px 28px; }
+    .kicker { display: inline-block; background: #eaf2ff; border: 1px solid #cfe0ff; color: var(--db-blue); border-radius: 999px; padding: 6px 12px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 12px; }
+    .big-box { background: #f7faff; border-left: 5px solid var(--db-blue); border-radius: 8px; padding: 16px 20px; line-height: 1.6; font-size: 1.02rem; }
+    .big-box.warn { background: #fffaf0; border-left-color: #d97706; }
+    .big-box.ok { background: #f0fdf4; border-left-color: #16a34a; }
+    .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: start; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+    .card { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 16px; line-height: 1.5; font-size: 0.97rem; }
+    .card strong { display: block; margin-bottom: 6px; color: var(--db-blue); }
+    .card ul { margin: 6px 0 0; padding-left: 18px; }
+    .tag { display: inline-block; background: #edf6ff; color: var(--db-blue); border: 1px solid #d5e8ff; border-radius: 999px; padding: 5px 10px; font-size: 0.78rem; font-weight: 700; margin: 0 8px 8px 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.95rem; }
+    th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #eef4fb; color: var(--db-blue); }
+    td:first-child { font-weight: 600; background: #fafcff; }
+    .stage-row { display: flex; align-items: stretch; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .stage { flex: 1; min-width: 150px; border: 2px solid; border-radius: 10px; padding: 14px; font-size: 0.95rem; line-height: 1.45; }
+    .stage h4 { margin: 0 0 6px; font-size: 1rem; }
+    .arrow { align-self: center; font-size: 1.8rem; color: var(--db-blue); }
+    .pill { display: inline-block; border-radius: 999px; padding: 3px 10px; font-size: 0.8rem; font-weight: 700; }
+    .pill.green { background: #dcfce7; color: #166534; } .pill.amber { background: #fef3c7; color: #92400e; } .pill.red { background: #fee2e2; color: #991b1b; }
+    .title-slide { text-align: left; padding: 54px 40px; }
+    .title-slide h1 { font-size: 2.4rem; margin: 6px 0 8px; color: var(--db-dark); }
+    .title-slide .sub { font-size: 1.2rem; color: var(--muted); margin-bottom: 22px; }
+    .small { font-size: 0.85rem; color: var(--muted); }
+    .quote { font-style: italic; color: var(--db-dark); }
+    .sm-grid { display: grid; gap: 8px; align-items: stretch; margin-top: 12px; }
+    .sm-backbone { background: linear-gradient(180deg, #0056b3, #15437a); color: #fff; border-radius: 8px; padding: 10px 8px; font-size: 0.82rem; font-weight: 700; text-align: center; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
+    .sm-backbone span { font-size: 0.7rem; opacity: 0.85; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px; }
+    /* Whiteboard-style step colours so a pasted journey looks like the Microsoft Whiteboard template */
+    .sm-grid.wb .sm-backbone { color: #1d2d3d; background: var(--wb); }
+    .sm-corner { display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.8rem; color: var(--db-blue); text-transform:uppercase; background:#eef4fb; border-radius:8px; padding:8px; text-align:center; }
+    .sm-lane { background: #eef4fb; border: 1px solid #cfe0ff; border-left: 4px solid var(--db-blue); border-radius: 8px; padding: 10px; font-size: 0.82rem; font-weight: 700; color: var(--db-dark); display: flex; flex-direction: column; justify-content: center; }
+    .sm-lane small { font-weight: 500; color: var(--muted); font-size: 0.74rem; margin-top: 4px; line-height: 1.3; }
+    .sm-card { background: #ffffff; border: 1px solid #d5e0ee; border-top: 3px solid var(--db-blue); border-radius: 8px; padding: 9px 10px; font-size: 0.82rem; line-height: 1.4; box-shadow: 0 2px 4px rgba(15,23,42,0.05); }
+    .sm-card.qw { border-top-color: #16a34a; background: #fafffc; }
+    .sm-card.db1 { border-top-color: #0284c7; background: #f7fcff; }
+    .sm-card.fail { border-top-color: #c62828; background: #fffafa; }
+    .sm-card.err { border-top-color: #d97706; background: #fffdf7; }
+    .sm-card .ctitle { font-weight: 700; color: var(--db-dark); margin-bottom: 4px; font-size: 0.86rem; }
+    .actorbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
+    .actorbar > div { background: #f7faff; border: 1px solid #d5e0ee; border-radius: 10px; padding: 8px 14px; font-size: 0.88rem; line-height: 1.4; flex: 1; min-width: 200px; }
+    .actorbar b { display: block; color: var(--db-blue); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .paths-title { margin: 18px 0 0; font-size: 0.8rem; font-weight: 800; color: var(--db-blue); text-transform: uppercase; letter-spacing: 0.04em; }
+    .journey-chip { display: inline-block; background: var(--db-blue); color: #fff; border-radius: 6px; padding: 2px 8px; font-size: 0.78rem; font-weight: 700; margin-right: 6px; }
+    .copybar { display: flex; gap: 10px; align-items: center; margin: 0 0 12px; flex-wrap: wrap; }
+    .copybtn { border: 1px solid var(--db-blue); background: #fff; color: var(--db-blue); border-radius: 8px; padding: 6px 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .copybtn:hover { background: #eaf2ff; }
+    .copymsg { font-size: 0.8rem; color: var(--green); font-weight: 600; }
+    @media print { .copybar { display: none; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ================= TITLE ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>Control DPP-01 &ndash; Data Residency for Cloud Applications</h2>
+        <p>Onboarding to License to Change (LtC): user journeys</p>
+    </div>
+    <div class="slide-body title-slide">
+        <span class="kicker">LtC Control Modernisation</span>
+        <h1>Create it for the right NAR IDs, verify in DEx, close with notes</h1>
+        <div class="sub">Persona &rarr; Goal &rarr; User interaction &rarr; Information presented &rarr; Decision / action &rarr; Outcome</div>
+        <span class="tag">Executive Summary</span><span class="tag">The Control</span><span class="tag">Today</span><span class="tag">What Users Expect</span><span class="tag">J1: What DPP-01 Needs</span><span class="tag">J2: Verify &amp; Close</span><span class="tag">J3: Cloud Readiness</span><span class="tag">J4: The Record</span><span class="tag">Roadmap</span>
+        <p class="small">Status: draft for stakeholder discussion &middot; December 2026</p>
+    </div>
+</div>
+
+<!-- ================= EXECUTIVE SUMMARY ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>Executive Summary &ndash; Business Overview</h2>
+        <p>What Control DPP-01 is about, why it exists, and how LtC transforms the experience</p>
+    </div>
+    <div class="slide-body">
+        <div class="big-box" style="margin-top:0">
+            <strong>What this control is about:</strong> Control <b>DPP-01 (IRC-CD-1003434 &ndash; Residency Control for Data Inventory of Cloud Applications)</b> is a one-time cloud onboarding control under the <b>Application Development</b> license, migrating from the legacy <b>dbUnity 2 RITM</b> process into <b>LtC</b>. It measures whether an application moving data to Google Cloud Platform (GCP) has completed its required <b>Data Residency Request (DRR) assessment and jurisdictional approvals in DEx</b> (covering Controlling Legal Entities, Regulatory Data Categories, BAO sign-off, and policy-driven Data Privacy, Banking Secrecy, and Records reviews).
+        </div>
+        <div class="grid3">
+            <div class="card">
+                <strong>Business Purpose &amp; Scope</strong>
+                <ul>
+                    <li>Ensures cloud-hosted data complies with jurisdictional data residency laws and is stored only in permitted GCP landing zones.</li>
+                    <li>Applies to <b>Active</b> applications onboarded to SDLC Governance (<b>G287-1</b>) in <b>G358-1..4</b> and not in <b>G358-5..6</b>.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <strong>Non-Punitive Status Model</strong>
+                <ul>
+                    <li>Per Control Owner feedback, DPP-01 does <b>not</b> use pass/fail (<i>Non-Compliant / Compliant</i>) terminology.</li>
+                    <li>Instead, it tracks <span class="pill amber">Not Assessed / Not Complete</span> upon initiation and transitions to <span class="pill green">Complete</span> once verified.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <strong>Acknowledgement-Driven Verification</strong>
+                <ul>
+                    <li>Eliminates 3&ndash;6 months of manual DEx polling by Control Owners.</li>
+                    <li>LtC sends an <b>Initiation Notification with Guidelines</b> to the ITAO, provides a <b>lightweight ITAO acknowledgement form</b> under <b>Fix It</b>, and <b>notifies the Control Owner team</b> to verify in DEx and close as <b>Complete</b>.</li>
+                </ul>
+            </div>
+        </div>
+        <table>
+            <thead>
+                <tr><th style="width:28%">Persona</th><th>What they gain from Control DPP-01 in LtC</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><b>ITAO / Application Team</b></td><td>&ldquo;I receive an Initiation Notification with clear DEx guidelines, can click <b>Fix It</b> to see the prerequisites (assigning a BAO in NAR first), and acknowledge DEx completion in LtC with notes and optional evidence.&rdquo;</td></tr>
+                <tr><td><b>Control Owner / Delegate (DRAO)</b></td><td>&ldquo;I no longer monitor DEx manually for 3&ndash;6 months; LtC notifies me when the ITAO acknowledges completion, and I verify in DEx and close the control as <b>Complete</b> with Closing Notes.&rdquo;</td></tr>
+                <tr><td><b>Cloud Onboarding Team</b></td><td>&ldquo;I see DPP-01 alongside the other cloud onboarding controls in one place rather than tracking separate dbUnity 2 RITMs.&rdquo;</td></tr>
+                <tr><td><b>Governance Reviewer / Auditor</b></td><td>&ldquo;I can inspect the initiation notification, ITAO acknowledgement, Control Owner verification, Closing Notes, and evidence in a single audit trail.&rdquo;</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ================= 1. CONTROL ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>1. The Control and When It Applies</h2>
+        <p>Has the data residency assessment been completed for this NAR ID in DEx?</p>
+    </div>
+    <div class="slide-body">
+        <div class="hero">
+            <table style="margin-top:0">
+                <tbody>
+                    <tr><td>Control ID</td><td>DPP-01 (dbGRC / IRM: IRC-CD-1003434) &ndash; migrating from <b>dbUnity 2</b></td></tr>
+                    <tr><td>Control Name</td><td>Residency Control for Data Inventory of Cloud applications</td></tr>
+                    <tr><td>What it measures</td><td>Completion of the required DEx data residency assessment <span class="small">(not independent verification of every recommendation)</span></td></tr>
+                    <tr><td>License / Level</td><td>Application Development / Application</td></tr>
+                    <tr><td>Owner / Delegate</td><td>Ashish-m Agarwal / Ranjan.Kumar-Nemalpuri (DRAO: DataResidency.AccessOffice@db.com)</td></tr>
+                    <tr><td>Initial status</td><td><span class="pill amber">Not Assessed / Not Complete</span> <span class="small">(Assessment Not Complete &ndash; no pass/fail or Non-Compliant status)</span></td></tr>
+                    <tr><td>Initiation &amp; Fix It</td><td><b>Initiation Notification</b> sent to ITAO / Delegate with Guidelines; surfaced under <b>Fix It</b></td></tr>
+                    <tr><td>ITAO Acknowledgement</td><td>Lightweight form in LtC (notes + optional evidence) &rarr; triggers <b>Control Owner Notification</b></td></tr>
+                    <tr><td>Verification &amp; Closure</td><td>Control Owner / delegate verifies in DEx and marks <span class="pill green">Complete</span> with Closing Notes &amp; optional additional evidence</td></tr>
+                    <tr><td>Refresh / API</td><td>24h automated refresh (lazy computation) + targeted manual refresh; DEx API investigated for <b>Q2 2027+</b></td></tr>
+                </tbody>
+            </table>
+            <div>
+                <div class="big-box">
+                    <strong>Revised 7-step interim workflow.</strong><br/>
+                    1. <b>Instantiate &amp; Notify:</b> DPP-01 created as <b>Not Assessed / Not Complete</b>; <b>Initiation Notification with Guidelines</b> sent to ITAO/Team.<br/>
+                    2. <b>Fix It:</b> ITAO selects <b>Fix It</b> in LtC for DEx instructions &amp; prerequisites.<br/>
+                    3. <b>DEx Assessment:</b> ITAO completes DRR &amp; required approvals (BAO + DPO/Legal/DRAO) in DEx.<br/>
+                    4. <b>ITAO Acknowledgement:</b> ITAO submits lightweight form in LtC (notes + optional evidence).<br/>
+                    5. <b>Notify Control Owner:</b> LtC notifies Control Owner that verification is required.<br/>
+                    6. <b>Verification:</b> Control Owner verifies final assessment completion in DEx.<br/>
+                    7. <b>Closure:</b> Control Owner closes DPP-01 as <b>Complete</b> with Closing Notes (+ optional evidence).
+                </div>
+                <div class="card" style="margin-top:16px">
+                    <strong>In scope (retain exclusions pending impact assessment)</strong>
+                    <ul>
+                        <li><b>Active</b> applications onboarded to SDLC Governance (NAR ID in <b>G287-1</b>)</li>
+                        <li><b>AND</b> NAR ID in <b>(G358-1 OR G358-2 OR G358-3 OR G358-4)</b></li>
+                        <li><b>AND NOT</b> in <b>(G358-5 OR G358-6)</b></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= 2. TODAY ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>2. Today&rsquo;s Experience (dbUnity 2) vs. LtC</h2>
+        <p>Moving from 3&ndash;6 months of manual RITM monitoring in dbUnity 2 to an acknowledgement-driven workflow in LtC</p>
+    </div>
+    <div class="slide-body">
+        <table style="margin-top:0">
+            <thead>
+                <tr><th style="width:72%">Pain point (dbUnity 2 today)</th><th>Who feels it</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Control owners currently use the <b>dbUnity 2 RITM</b> process and have to manually monitor outstanding DEx assessments for <b>3 to 6 months</b> because there is no completion notification</td><td>Control Owner, Delegate</td></tr>
+                <tr><td>Teams start the request late or without assigning a BAO in NAR first, and restricted countries take 3 to 6 months</td><td>ITAO, BAO</td></tr>
+                <tr><td>No structured way for the application team to acknowledge they completed the DEx assessment and trigger Control Owner verification</td><td>ITAO, Control Owner</td></tr>
+                <tr><td>Cloud readiness is judged by RITM tracking across several controls</td><td>Cloud onboarding team</td></tr>
+            </tbody>
+        </table>
+        <div class="big-box" style="margin-top:16px">
+            <strong>With LtC:</strong> when DPP-01 is initiated, the ITAO receives an <b>Initiation Notification with Guidelines</b> and selects <b>Fix It</b> for DEx instructions. Once the DEx assessment is finished, the ITAO submits a <b>lightweight acknowledgement form</b> (with notes and optional evidence), which <b>notifies the Control Owner team</b> to verify in DEx and close as <b>Complete</b> (with Closing Notes and optional additional evidence).
+        </div>
+    </div>
+</div>
+
+<!-- ================= 3. EXPECTATIONS ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>3. What Each User Expects from LtC</h2>
+        <p>Four personas, four expectations</p>
+    </div>
+    <div class="slide-body">
+        <div class="grid4" style="margin-top:0">
+            <div class="card" style="border-top:4px solid #0056b3"><strong>ITAO / Application Team</strong><span class="quote">&ldquo;I receive an Initiation Notification with the guidelines, click Fix It for the DEx steps, and acknowledge completion in LtC with my notes and optional evidence.&rdquo;</span></div>
+            <div class="card" style="border-top:4px solid #0284c7"><strong>Control Owner / Delegate</strong><span class="quote">&ldquo;I don&rsquo;t have to monitor DEx for 3&ndash;6 months; LtC notifies me when the ITAO acknowledges completion, and I verify in DEx and mark it Complete with Closing Notes.&rdquo;</span></div>
+            <div class="card" style="border-top:4px solid #16a34a"><strong>Cloud onboarding team</strong><span class="quote">&ldquo;I see DPP-01 next to the other cloud controls and judge readiness from the collective status.&rdquo;</span></div>
+            <div class="card" style="border-top:4px solid #7c3aed"><strong>Governance Reviewer / Auditor</strong><span class="quote">&ldquo;I can see the status, notifications sent, the ITAO acknowledgement, who verified and closed it, the notes, any evidence and the history.&rdquo;</span></div>
+        </div>
+        <div class="grid2">
+            <div class="card">
+                <strong>Design rules that follow</strong>
+                <ul>
+                    <li><b>Not Assessed / Not Complete vs Complete:</b> tracks <i>Assessment Complete / Not Complete</i> rather than pass/fail (<i>Non-Compliant</i>).</li>
+                    <li><b>Measures assessment completion:</b> does not independently verify implementation of every assessment recommendation.</li>
+                    <li><b>Initiation Notification &amp; Fix It:</b> proactive guidelines email sent on instantiation and shown under <b>Fix It</b>.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <strong>More design rules</strong>
+                <ul>
+                    <li><b>ITAO acknowledgement triggers verification:</b> notifies the Control Owner team so they only verify when DEx is complete.</li>
+                    <li><b>Verified &amp; closed by Control Owner team:</b> marked <b>Complete</b> with mandatory Closing Notes and optional additional evidence (BAO approval alone is not sufficient if policy flags apply).</li>
+                    <li><b>Full audit trail:</b> creation, notifications, ITAO acknowledgement, and Control Owner closure are logged.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= 4. JOURNEY OVERVIEW ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>4. The Four User Journeys</h2>
+        <p>Each journey is led by a person. System triggers serve a journey, they are not journeys</p>
+    </div>
+    <div class="slide-body">
+        <table style="margin-top:0">
+            <thead><tr><th>Journey</th><th>Persona</th><th>Goal</th><th>Stories</th></tr></thead>
+            <tbody>
+                <tr><td><span class="journey-chip">J1</span>Complete DEx assessment &amp; acknowledge in LtC</td><td>ITAO / Application Team</td><td>Receive guidelines notification, use <b>Fix It</b>, complete DRR in DEx, and submit lightweight acknowledgement in LtC</td><td>S1, S2, S3</td></tr>
+                <tr><td><span class="journey-chip">J2</span>Verify in DEx and close as Complete</td><td>Control Owner / Delegate</td><td>Receive verification notification, review ITAO submission, verify in DEx, and close with Closing Notes &amp; optional evidence</td><td>S4</td></tr>
+                <tr><td><span class="journey-chip">J3</span>Is my application ready for cloud?</td><td>Cloud onboarding team / stakeholders</td><td>Read DPP-01 alongside the other cloud controls</td><td>S5</td></tr>
+                <tr><td><span class="journey-chip">J4</span>Show me the record</td><td>Governance Reviewer / Auditor</td><td>See status, notifications, ITAO submission, closure, evidence and history</td><td>S6</td></tr>
+            </tbody>
+        </table>
+        <div class="card" style="margin-top:16px">
+            <strong>Supporting triggers (no user needed)</strong>
+            <table style="margin-top:6px">
+                <thead><tr><th>Trigger</th><th>Serves</th><th>What the user sees</th></tr></thead>
+                <tbody>
+                    <tr><td>Scope evaluation (24h scheduled refresh + targeted manual refresh)</td><td>J1</td><td>Creates DPP-01 for Active apps in G287-1 &amp; G358-1..4 (not G358-5..6) using lazy computation</td></tr>
+                    <tr><td>Initiation Notification dispatcher</td><td>J1</td><td>Sends the <b>DPP-01 Control Initiation &amp; Guidelines Notification</b> to ITAO &amp; Delegate upon instantiation</td></tr>
+                    <tr><td>Verification Notification dispatcher</td><td>J2</td><td>Notifies the Control Owner / Delegate / DRAO team when the ITAO submits the lightweight acknowledgement form</td></tr>
+                    <tr><td>Audit logger</td><td>All</td><td>Records creation, notifications sent, ITAO acknowledgement (notes/evidence), and Control Owner closure (Closing Notes/evidence)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ================= JOURNEY SLIDES (generated) ================= -->
+<div id="slideJ1"></div>
+<div id="slideJ2"></div>
+<div id="slideJ3"></div>
+<div id="slideJ4"></div>
+
+<!-- ================= 9. WORKFLOW AND STATUSES ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>9. Workflow and Statuses</h2>
+        <p>The request and approvals run in DEx. LtC creates the control and records the closure</p>
+    </div>
+    <div class="slide-body">
+        <div class="paths-title" style="margin-top:0">Approval flow in DEx (reference, outside LtC)</div>
+        <div class="stage-row">
+            <div class="stage" style="border-color:#3b82f6;background:#eff6ff"><h4>1. ITAO</h4>Submits a New Data Residency Request (DRR) in DEx (<i>Operate &rarr; Data Residency &rarr; New Residency Request</i>).</div>
+            <div class="arrow">&rarr;</div>
+            <div class="stage" style="border-color:#7c3aed;background:#f5f3ff"><h4>2. BAO</h4>Approved? If not, DEx logs <b>Pending Assessment</b>.</div>
+            <div class="arrow">&rarr;</div>
+            <div class="stage" style="border-color:#0284c7;background:#f0f9ff"><h4>3. Policy flags</h4>Data Privacy, Banking Secrecy, Records. A flag not raised goes straight to step 5.</div>
+            <div class="arrow">&rarr;</div>
+            <div class="stage" style="border-color:#d97706;background:#fffbeb"><h4>4. Assess</h4>DPO (privacy), Legal (secrecy), DRAO (records) approve or reject.</div>
+            <div class="arrow">&rarr;</div>
+            <div class="stage" style="border-color:#16a34a;background:#f0fdf4"><h4>5&ndash;6. Decision and log</h4>Approved: logged in DEx and the Cirrus SharePoint tracker. Not approved: <b>Pending Approval</b>.</div>
+        </div>
+        <div class="grid3">
+            <div class="card"><strong>Control status in LtC</strong><span class="pill amber">Not Assessed / Not Complete</span> from creation until closure (<i>Non-Compliant</i> is not used as the initial state).<br/><span class="pill green">Complete</span> only when the Control Owner verifies and closes it.</div>
+            <div class="card"><strong>ITAO lightweight form in LtC</strong>ITAO / Application team indicates DEx assessment is complete, adds notes and optional evidence attachment. DEx internal stages (&ldquo;Pending Assessment&rdquo; / &ldquo;Pending Approval&rdquo;) stay in DEx.</div>
+            <div class="card"><strong>Control Owner Verification &amp; Closure</strong>Control Owner / delegate reviews the ITAO submission, verifies in DEx, enters mandatory Closing Notes, optionally attaches additional evidence, and marks it <b>Complete</b>.</div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= 10. SCOPE MATRIX & NOTIFICATIONS ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>10. Scope Rule, Guidelines &amp; Email Notification Templates</h2>
+        <p>Active applications onboarded to SDLC Governance (G287-1) AND (NAR ID in (G358-1 OR G358-2 OR G358-3 OR G358-4) AND NOT in (G358-5 OR G358-6))</p>
+    </div>
+    <div class="slide-body">
+        <div class="big-box" style="margin-top:0;margin-bottom:14px">
+            <strong>G287-1 (Core SDLC Governance onboarded):</strong> Identifies applications onboarded to SDLC Governance. If a NAR ID is not in <b>G287-1</b>, it is not considered SDLC-G onboarded. <i>(Note: Existing NAR-group exclusions are retained pending an impact assessment with Ashwini; evaluated via 24h automated refresh + targeted manual refresh.)</i>
+        </div>
+        <table style="margin-top:0">
+            <thead><tr><th>Active &amp; in G287-1</th><th>NAR ID in (G358-1, G358-2, G358-3, or G358-4)</th><th>NAR ID in (G358-5 or G358-6)</th><th>Outcome</th></tr></thead>
+            <tbody>
+                <tr><td>Yes</td><td>Yes</td><td>No</td><td><span class="pill amber">Control created, Not Assessed / Not Complete</span> + <b>Initiation Notification sent</b></td></tr>
+                <tr><td>Yes</td><td>Yes (for example G358-4, boundary)</td><td>Yes</td><td>Out of scope, because G358-5 or G358-6 excludes it</td></tr>
+                <tr><td>Yes</td><td>No</td><td>Yes only (counter-example)</td><td>Out of scope</td></tr>
+                <tr><td>Yes</td><td>No</td><td>No</td><td>Out of scope</td></tr>
+                <tr><td>No (Inactive or not in G287-1)</td><td>Yes</td><td>No</td><td>Out of scope (not Active or not onboarded to SDLC-G)</td></tr>
+            </tbody>
+        </table>
+        <div class="grid2">
+            <div class="card">
+                <strong>Notification 1: Initiation &amp; Guidelines Email to ITAO / Team (also shown in &ldquo;Fix It&rdquo;)</strong>
+                <ul>
+                    <li><b>Subject:</b> <code>Action Required &ndash; Data Residency Assessment (DPP-01) Initiated for ${Application} (${ApplicationInstanceID})</code></li>
+                    <li><b>Prerequisites:</b> Raise a new DRR for the Data Residency (DPP-01) assessment; assign a <b>BAO in NAR</b> before raising the DRR (BAO approval is mandatory to start the assessment).</li>
+                    <li><b>Steps to Raise a DRR:</b> (1) Log in to DeX &rarr; (2) Go to <b>Operate &rarr; Data Residency &rarr; New Residency Request</b> &rarr; (3) Complete <b>What Data</b> and <b>Where to Locate</b> &rarr; (4) Submit for <b>BAO approval</b>.</li>
+                    <li><b>Support &amp; Links:</b> Contact <b>DataResidency.AccessOffice@db.com</b>. Links: <i>How to assign BAO &amp; create DRR</i>; <i>Data Residency - DPP 01 Control - CDO Data Management</i>; <i>Public Cloud Application Onboarding Hub</i>; plus <code>${LinkToControlInstance}</code>.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <strong>Notification 2: Verification Required Email to Control Owner Team</strong>
+                <ul>
+                    <li><b>Trigger:</b> ITAO / Application team submits the lightweight acknowledgement form in LtC (recording DEx completion, notes &amp; optional evidence).</li>
+                    <li><b>Recipients:</b> Control Owner (Ashish-m Agarwal), Delegate (Ranjan.Kumar-Nemalpuri), DRAO (<code>DataResidency.AccessOffice@db.com</code>).</li>
+                    <li><b>Subject:</b> <code>Verification Required &ndash; DPP-01 Data Residency Assessment Acknowledged for ${Application} (${ApplicationInstanceID})</code></li>
+                    <li><b>Body &amp; Closure:</b> Includes <code>${ITAONotes}</code>, <code>${AttachmentStatus}</code>, and <code>${LinkToVerificationTask}</code>. Control Owner verifies final completion in DEx and marks <b>Complete</b> with mandatory Closing Notes (+ optional additional evidence).</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= FORM MOCKUPS ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>Form Mockups &ndash; ITAO Acknowledgement and Control Owner Verification</h2>
+        <p>The two lightweight LtC forms in the DPP-01 workflow (DEx remains the system of record for the assessment)</p>
+    </div>
+    <div class="slide-body">
+        <div class="grid2" style="margin-top:0">
+            <div style="border:2px solid #9db8d9;border-radius:10px;overflow:hidden">
+                <div style="background:#1a3a52;color:#fff;padding:10px 14px;font-weight:700">ITAO &ndash; Acknowledge DEx Completion</div>
+                <div style="padding:14px;background:#f4f7fb;font-size:.92rem;line-height:1.7">
+                    <div><b>Control:</b> DPP-01 &middot; IRC-CD-1003434 &middot; Status: <span class="pill amber">Not Assessed / Not Complete</span></div>
+                    <div><b>Application / NAR ID:</b> read-only</div>
+                    <div>&#9744; I confirm the Data Residency assessment has been completed in DEx</div>
+                    <div><b>Notes</b> [ text area ]</div>
+                    <div><b>Evidence (optional)</b> [ attach file ]</div>
+                    <div style="margin-top:8px"><span class="tag">Submit acknowledgement</span></div>
+                    <div class="small">Submitting notifies the Control Owner team. It does not mark the control Complete.</div>
+                </div>
+            </div>
+            <div style="border:2px solid #9db8d9;border-radius:10px;overflow:hidden">
+                <div style="background:#1a3a52;color:#fff;padding:10px 14px;font-weight:700">Control Owner &ndash; Verify and Close</div>
+                <div style="padding:14px;background:#f4f7fb;font-size:.92rem;line-height:1.7">
+                    <div><b>ITAO acknowledgement:</b> user, time, notes, attachment (read-only)</div>
+                    <div><b>Verified in DEx:</b> &#9744; Final assessment outcome confirmed for the NAR ID</div>
+                    <div><b>Closing Notes *</b> [ mandatory text area, name the DEx outcome ]</div>
+                    <div><b>Additional evidence (optional)</b> [ attach file ]</div>
+                    <div style="margin-top:8px"><span class="tag">Mark Complete</span></div>
+                    <div class="small">Empty Closing Notes are not allowed. Only the Control Owner / delegate can mark Complete.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= 11. HANDOVER ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>11. Handover</h2>
+        <p>Who hands what to whom across LtC and DEx</p>
+    </div>
+    <div class="slide-body">
+        <div class="stage-row">
+            <div class="stage" style="border-color:#0056b3;background:#eff6ff"><h4>1. LtC &rarr; ITAO / Team</h4>Instantiates DPP-01, sends <b>Initiation Notification with Guidelines</b>, and shows <b>Fix It</b>.</div>
+            <div class="arrow">&rarr;</div>
+            <div class="stage" style="border-color:#7c3aed;background:#f5f3ff"><h4>2. ITAO &rarr; BAO &rarr; Assessors (DEx)</h4>Assigns BAO in NAR; raises DRR in DEx; BAO approves; DPO/Legal/DRAO complete policy assessments.</div>
+            <div class="arrow">&rarr;</div>
+            <div class="stage" style="border-color:#0284c7;background:#f0f9ff"><h4>3. ITAO &rarr; Control Owner (LtC)</h4>ITAO submits lightweight acknowledgement form (notes + optional evidence) &rarr; <b>LtC notifies Control Owner</b>.</div>
+            <div class="arrow">&rarr;</div>
+            <div class="stage" style="border-color:#16a34a;background:#f0fdf4"><h4>4. Control Owner &rarr; Cloud Readiness</h4>Verifies final DEx completion, adds Closing Notes &amp; optional evidence; marks control <b>Complete</b>.</div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= 12. ROADMAP ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>12. Roadmap, Jira Structure &amp; Reconciled Meeting Outcomes (9 Dec 2026)</h2>
+        <p>Epic &rarr; Feature &rarr; Stories, plus Consolidated Decisions &amp; Actions</p>
+    </div>
+    <div class="slide-body">
+        <div class="card" style="margin-bottom:16px">
+            <strong>Implementation Roadmap</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px">
+                <span class="tag">Phase 1: Scope (24h + manual refresh), Fix It guidelines &amp; Initiation Notification (S1&ndash;S2)</span>
+                <span class="tag">Phase 2: ITAO lightweight acknowledgement, Control Owner notification &amp; verification, cloud view, audit trail (S3&ndash;S6)</span>
+                <span class="tag">Phase 3 (Q2 2027+): DEx API integration &amp; contract testing for automated closure</span>
+            </div>
+        </div>
+        <div class="grid2" style="margin-top:0">
+            <div class="card" style="border-top:4px solid #16a34a">
+                <strong>Epic: DPP-01 Data Residency &ndash; LtC onboarding (from dbUnity 2)</strong>
+                <ul>
+                    <li><b>Feature A &ndash; Control set-up, Fix It &amp; Initiation Notification:</b> S1 scope (24h lazy computation + targeted manual refresh) and initial status, S2 Fix It guidelines, prerequisites, DEx steps &amp; Initiation Notification</li>
+                </ul>
+            </div>
+            <div class="card" style="border-top:4px solid #7c3aed">
+                <strong>&nbsp;</strong>
+                <ul>
+                    <li><b>Feature B &ndash; Acknowledgement, Verification &amp; Visibility:</b> S3 ITAO lightweight acknowledgement form &amp; Control Owner notification, S4 Control Owner verification &amp; closure (Closing Notes + optional evidence), S5 cloud controls view, S6 audit trail</li>
+                </ul>
+            </div>
+        </div>
+        <div class="big-box warn" style="margin-top:16px">
+            <strong>Reconciled Decisions &amp; Open Actions (9 Dec 2026):</strong> (1) <b>Workflow validation (D3/A1):</b> Confirm revised ITAO acknowledgement + Control Owner verification workflow with Control Owners; (2) <b>NAR-group exclusions (D5/A8/A9):</b> Retain existing exclusions pending impact assessment with Ashwini; (3) <b>Scheduler refresh (D7/D8):</b> 24h automated refresh (lazy computation) + targeted manual refresh for urgent cases; (4) <b>Future DEx API (D4/A5&ndash;A7):</b> Investigate DEx APIs, contract testing, and whether final DEx completion removes manual verification (target Q2 2027+).
+        </div>
+    </div>
+</div>
+
+</div>
+
+<script>
+const cell = (t, cls) => `<div class="sm-card ${cls || ''}">${t}</div>`;
+const lane = (t, small) => `<div class="sm-lane">${t}<small>${small}</small></div>`;
+/* Whiteboard step colours: orange, pink, green, blue, light blue */
+const WB = ['#fdc97b', '#ee95c5', '#c8e49a', '#9ec9f0', '#b7d9f5'];
+const bb = (n, t) => `<div class="sm-backbone" style="--wb:${WB[(n - 1) % WB.length]}"><span>Step ${n}</span>${t}</div>`;
+const strip = h => { const d = document.createElement('div'); d.innerHTML = h; return (d.textContent || '').replace(/\s+/g, ' ').trim(); };
+const ROWS = [['User interaction', 'What the person does', 'interaction', ''], ['Information presented', 'What they see', 'info', 'db1'], ['Decision / action', 'What they decide', 'decision', 'qw'], ['Outcome', 'What they get', 'outcome', 'qw']];
+const CFG = {};
+
+function journeySlide(c) {
+  CFG[c.mount] = c;
+  const n = c.steps.length;
+  let h = `<div class="slide"><div class="slide-header"><h2>${c.title}</h2><p>${c.sub}</p></div><div class="slide-body">`;
+  h += `<div class="actorbar"><div><b>Persona</b>${c.persona}</div><div><b>Goal</b>${c.goal}</div><div><b>Moment</b>${c.moment}</div><div><b>Stories</b>${c.stories}</div></div>`;
+  h += `<div class="sm-grid wb" style="grid-template-columns:150px repeat(${n},1fr)"><div class="sm-corner">Steps &rarr;<br/>Rows &darr;</div>` + c.steps.map((t, i) => bb(i + 1, t)).join('');
+  ROWS.forEach(r => { h += lane(r[0], r[1]) + c.rows[r[2]].map(t => cell(t, r[3])).join(''); });
+  h += '</div>';
+  h += '<div class="paths-title">Other paths</div><div class="grid3" style="margin-top:8px">' + c.paths.map(p => `<div class="sm-card ${p[1]}"><div class="ctitle">${p[0]}</div>${p[2]}</div>`).join('') + '</div>';
+  if (c.note) h += `<div class="big-box ${c.noteCls || ''}" style="margin-top:14px">${c.note}</div>`;
+  h += `<div class="copybar" style="margin:40px 0 0;padding-top:14px;border-top:1px dashed var(--line)"><button class="copybtn" onclick="copyJourney('${c.mount}','table')">Copy table (for Whiteboard / Excel)</button><button class="copybtn" onclick="copyJourney('${c.mount}','list')">Copy as text list</button><span class="copymsg" id="msg_${c.mount}"></span></div>`;
+  h += '</div></div>';
+  document.getElementById(c.mount).innerHTML = h;
+}
+
+/* Copy helpers: tab-separated text (pastes into Whiteboard tables, Excel, Word) plus an HTML table */
+function copyJourney(id, mode) {
+  const c = CFG[id];
+  const head = [strip(c.title), ...c.steps.map((s, i) => 'Step ' + (i + 1) + ': ' + strip(s))];
+  const rows = ROWS.map(r => [r[0], ...c.rows[r[2]].map(strip)]);
+  let text, html;
+  if (mode === 'list') {
+    text = `${strip(c.title)}\nPersona: ${strip(c.persona)}\nGoal: ${strip(c.goal)}\nMoment: ${strip(c.moment)}\n\n` +
+      c.steps.map((s, i) => `Step ${i + 1}: ${strip(s)}\n` + ROWS.map(r => `  ${r[0]}: ${strip(c.rows[r[2]][i])}`).join('\n')).join('\n\n') +
+      '\n\nOther paths:\n' + c.paths.map(p => `- ${strip(p[0])}: ${strip(p[2])}`).join('\n');
+    html = null;
+  } else {
+    text = [head, ...rows].map(r => r.join('\t')).join('\n');
+    html = '<table border="1" cellpadding="4" style="border-collapse:collapse">' + [head, ...rows].map((r, i) => '<tr>' + r.map(x => i === 0 ? `<th>${x}</th>` : `<td>${x}</td>`).join('') + '</tr>').join('') + '</table>';
+  }
+  const done = () => { const m = document.getElementById('msg_' + id); m.textContent = 'Copied. Paste into Whiteboard, Excel or Word.'; setTimeout(() => m.textContent = '', 3500); };
+  const fallback = () => { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); };
+  if (navigator.clipboard && window.ClipboardItem && html) {
+    navigator.clipboard.write([new ClipboardItem({ 'text/plain': new Blob([text], { type: 'text/plain' }), 'text/html': new Blob([html], { type: 'text/html' }) })]).then(done, fallback);
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else { fallback(); }
+}
+
+journeySlide({
+  mount: 'slideJ1',
+  title: '5. J1 &ndash; Complete the DEx Assessment and Acknowledge It in LtC',
+  sub: 'Receive the Initiation Notification, select Fix It for DEx steps, complete the DRR in DEx, and acknowledge completion in LtC',
+  persona: 'ITAO / Application Team',
+  goal: 'Follow the guidelines, complete the DRR in DEx, and acknowledge completion in LtC',
+  moment: 'Control instantiation through DEx assessment completion',
+  stories: 'S1, S2, S3',
+  steps: ['Receive notification & select Fix It', 'Check prerequisites & guidelines', 'Raise DRR in DEx', 'BAO approves & DEx assesses', 'Acknowledge completion in LtC'],
+  rows: {
+    interaction: ['Receives <b>Initiation Notification</b> email &amp; selects <b>Fix It</b> on DPP-01 in LtC', 'Reads the DPP-01 guidelines and prerequisites under <b>Fix It</b>', 'Logs in to DeX: <b>Operate &rarr; Data Residency &rarr; New Residency Request</b>', 'BAO approves in DEx; policy assessments run in DEx', 'Opens the lightweight acknowledgement form on the DPP-01 control instance in LtC'],
+    info: ['Email with DPP-01 Guidelines &amp; link; DPP-01 status <b>Not Assessed / Not Complete</b>, IRM IRC-CD-1003434, owners &amp; <b>DataResidency.AccessOffice@db.com</b>', 'Prerequisites (assign BAO in NAR before raising DRR; BAO approval mandatory), 4-step DeX instructions, links, 6-month lead time', 'DeX fields: <b>What Data</b> and <b>Where to Locate</b>', 'Submitted DRR routed to BAO and then DPO / Legal / DRAO', 'Lightweight form: confirm DEx assessment completed, notes field, and optional evidence attachment'],
+    decision: ['Clicks link / selects <b>Fix It</b>', 'Verifies BAO is assigned in NAR and plans early', 'Completes fields and submits for BAO approval', 'BAO approves; assessors complete review in DEx', 'Confirms DEx completion, enters notes, optionally attaches evidence, and submits'],
+    outcome: ['Knows the control applies and sees instructions', 'Prerequisite met before raising DRR', 'DRR submitted in DeX', 'Final Data Residency assessment completed in DeX', 'Acknowledgement recorded in LtC; <b>Control Owner team is notified</b> for verification']
+  },
+  paths: [
+    ['NAR ID outside the scope rule', 'err', 'Not Active in G287-1, in G358-5 or G358-6, or not in G358-1 to G358-4: the control is <b>not created</b>.'],
+    ['Urgent NAR attribute update', 'db1', 'Standard scope refresh runs every <b>24 hours</b> (lazy computation); urgent cases can use a <b>targeted manual refresh</b>.'],
+    ['Rejected or pending in DEx', 'fail', 'Handled in DEx. The LtC status stays <b>Not Assessed / Not Complete</b>.']
+  ]
+});
+
+journeySlide({
+  mount: 'slideJ2',
+  title: '6. J2 &ndash; Verify in DEx and Close the Control as Complete',
+  sub: 'Triggered by the ITAO acknowledgement notification, the Control Owner team verifies in DEx and closes with Closing Notes',
+  persona: 'Control Owner / Delegate',
+  goal: 'Verify final DEx completion and close the control as Complete with notes and optional evidence',
+  moment: 'When LtC notifies the Control Owner that the ITAO acknowledged completion',
+  stories: 'S4',
+  steps: ['Receive Verification Notification', 'Verify final status in DEx', 'Add Closing Notes & optional evidence', 'Confirm closure', 'Control Complete'],
+  rows: {
+    interaction: ['Receives <b>Verification Required</b> email &amp; opens DPP-01 in LtC', 'Checks the NAR ID in DEx (outside LtC)', 'Completes the Control Owner verification section in LtC', 'Confirms closure as Complete', 'Everyone can see the verified result'],
+    info: ['Notification email &amp; LtC view showing ITAO completion indicator, ITAO notes, and any optional evidence attached', 'Final DEx assessment outcome for the NAR ID (beyond BAO approval if policy flags applied)', 'Mandatory <b>Closing Notes</b> field and <b>optional additional evidence</b> upload', 'Summary of who, when, Closing Notes and attachments', 'Status <b>Complete</b> with closure date, notes and evidence'],
+    decision: ['Reviews the ITAO notes and attachment', 'Confirms the final assessment is complete in DEx', 'Enters Closing Notes (naming the DEx outcome) and optionally attaches additional evidence', 'Confirms', 'None'],
+    outcome: ['Triggered without 3&ndash;6 months of manual monitoring', 'Closure is justified', 'Verification details ready', 'Status set to <b>Complete</b>, closure logged', 'Full audit trail of notifications, ITAO and Control Owner inputs']
+  },
+  paths: [
+    ['Not complete or only BAO-approved when policy flags apply', 'fail', 'The Control Owner does not close. Status stays <b>Not Assessed / Not Complete</b>.'],
+    ['Empty Closing Notes', 'err', 'Not allowed. Closing Notes are mandatory for the Control Owner to mark Complete.'],
+    ['ITAO tries to mark Complete', 'fail', 'Not allowed. ITAO can only submit the lightweight acknowledgement form; only the Control Owner / delegate can mark Complete.']
+  ]
+});
+
+journeySlide({
+  mount: 'slideJ3',
+  title: '7. J3 &ndash; Is My Application Ready for Cloud?',
+  sub: 'DPP-01 is one of the cloud controls. Stakeholders judge readiness from all of them',
+  persona: 'Cloud onboarding team / stakeholders',
+  goal: 'Judge readiness from the collective cloud controls',
+  moment: 'Before using cloud environments or moving to the next step',
+  stories: 'S5',
+  steps: ['Open the controls', 'Review the cloud controls', 'Check DPP-01', 'Decide manually'],
+  rows: {
+    interaction: ['Opens the application&rsquo;s controls', 'Looks at the cloud controls together', 'Looks at DPP-01', 'Decides whether to proceed'],
+    info: ['DPP-01 next to the other cloud controls', 'Collective status of the cloud controls', '<b>Complete</b> with closure date, or <b>Not Assessed / Not Complete</b>', 'LtC does not block environments on DPP-01 alone'],
+    decision: ['None', 'Reviews', 'Notes what is open', 'Proceeds or waits'],
+    outcome: ['Sees the controls', 'Sees what is open', 'Knows the DPP-01 position', 'Informed, manual decision']
+  },
+  paths: [
+    ['DPP-01 open, others Complete', 'db1', 'DPP-01 is the open item (boundary).'],
+    ['DPP-01 Complete, another control open', 'err', 'The other control is the open item. The application is not yet cloud-ready by the collective view.'],
+    ['Environment gate', 'qw', 'Manual, by stakeholders and the cloud onboarding team. LtC does not enforce it.']
+  ]
+});
+
+journeySlide({
+  mount: 'slideJ4',
+  title: '8. J4 &ndash; Show Me the Record',
+  sub: 'Status, notifications, ITAO acknowledgement, Control Owner verification, notes, evidence and history without asking anyone',
+  persona: 'Governance Reviewer / Auditor',
+  goal: 'See the status and the full evidence of notifications, submission and closure',
+  moment: 'Portfolio review or audit',
+  stories: 'S6',
+  steps: ['Open DPP-01', 'Open the history & attachments', 'Review'],
+  rows: {
+    interaction: ['Opens DPP-01 for the application', 'Opens the history, notification log and evidence records', 'Reviews the entries'],
+    info: ['Status, IRM reference, owners, ITAO notes/evidence, Control Owner Closing Notes/evidence', 'Creation (G287-1 &amp; G358 basis), Initiation Notification sent, ITAO lightweight acknowledgement (user, time, notes, optional evidence), Verification Notification sent, Control Owner closure (user, time, Closing Notes, optional evidence)', 'Corrections appear as new entries, earlier notes and attachments stay'],
+    decision: ['None', 'None', 'Accepts or raises a question'],
+    outcome: ['Sees the status and artefacts', 'Complete audit trail including notifications', 'Audit-ready without asking anyone']
+  },
+  paths: [
+    ['Correction added later', 'db1', 'A new entry is added. Earlier notes and attachments stay (boundary).'],
+    ['Edit of earlier notes', 'fail', 'Not allowed (counter-example).'],
+    ['ITAO acknowledged completion, awaiting verification', 'qw', 'Shows <b>Not Assessed / Not Complete</b> with the ITAO acknowledgement and Control Owner notification logged.']
+  ]
+});
+</script>
+</body>
+</html>
