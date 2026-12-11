@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Control RCTLDEF0001120 - Access Concept Verification: User Journeys</title>
+<style>
+    :root {
+        --db-blue: #0056b3;
+        --db-dark: #1d2d3d;
+        --bg: #f4f7fb;
+        --panel: #ffffff;
+        --muted: #57657a;
+        --line: #dfe5ee;
+        --green: #2e7d32;
+        --amber: #b7791f;
+        --red: #c62828;
+        --shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: var(--db-dark); background: var(--bg); }
+    .container { max-width: 1240px; margin: 0 auto; padding: 32px 20px 60px; }
+    .slide { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); margin-bottom: 32px; overflow: hidden; }
+    .slide-header { background: linear-gradient(90deg, var(--db-blue), #1d6fc7); color: #fff; padding: 22px 28px; }
+    .slide-header h2 { margin: 0; font-size: 1.9rem; font-weight: 700; }
+    .slide-header p { margin: 8px 0 0; opacity: 0.92; font-size: 1rem; }
+    .slide-body { padding: 26px 28px 28px; }
+    .kicker { display: inline-block; background: #eaf2ff; border: 1px solid #cfe0ff; color: var(--db-blue); border-radius: 999px; padding: 6px 12px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 12px; }
+    .big-box { background: #f7faff; border-left: 5px solid var(--db-blue); border-radius: 8px; padding: 16px 20px; line-height: 1.6; font-size: 1.02rem; }
+    .big-box.warn { background: #fffaf0; border-left-color: #d97706; }
+    .big-box.ok { background: #f0fdf4; border-left-color: #16a34a; }
+    .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: start; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+    .card { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 16px; line-height: 1.5; font-size: 0.97rem; }
+    .card strong { display: block; margin-bottom: 6px; color: var(--db-blue); }
+    .card ul { margin: 6px 0 0; padding-left: 18px; }
+    .tag { display: inline-block; background: #edf6ff; color: var(--db-blue); border: 1px solid #d5e8ff; border-radius: 999px; padding: 5px 10px; font-size: 0.78rem; font-weight: 700; margin: 0 8px 8px 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.95rem; }
+    th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #eef4fb; color: var(--db-blue); }
+    td:first-child { font-weight: 600; background: #fafcff; }
+    .stage-row { display: flex; align-items: stretch; gap: 10px; margin-top: 14px; }
+    .stage { flex: 1; border: 2px solid; border-radius: 10px; padding: 14px; font-size: 0.95rem; line-height: 1.45; }
+    .stage h4 { margin: 0 0 6px; font-size: 1rem; }
+    .arrow { align-self: center; font-size: 1.8rem; color: var(--db-blue); }
+    .pill { display: inline-block; border-radius: 999px; padding: 3px 10px; font-size: 0.8rem; font-weight: 700; }
+    .pill.green { background: #dcfce7; color: #166534; } .pill.amber { background: #fef3c7; color: #92400e; } .pill.red { background: #fee2e2; color: #991b1b; }
+    .title-slide { text-align: left; padding: 54px 40px; }
+    .title-slide h1 { font-size: 2.4rem; margin: 6px 0 8px; color: var(--db-dark); }
+    .title-slide .sub { font-size: 1.2rem; color: var(--muted); margin-bottom: 22px; }
+    .small { font-size: 0.85rem; color: var(--muted); }
+    .quote { font-style: italic; color: var(--db-dark); }
+    .sm-grid { display: grid; gap: 8px; align-items: stretch; margin-top: 12px; }
+    .sm-backbone { background: linear-gradient(180deg, #0056b3, #15437a); color: #fff; border-radius: 8px; padding: 10px 8px; font-size: 0.82rem; font-weight: 700; text-align: center; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
+    .sm-backbone span { font-size: 0.7rem; opacity: 0.85; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px; }
+    .sm-corner { display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.8rem; color: var(--db-blue); text-transform:uppercase; background:#eef4fb; border-radius:8px; padding:8px; text-align:center; }
+    .sm-lane { background: #eef4fb; border: 1px solid #cfe0ff; border-left: 4px solid var(--db-blue); border-radius: 8px; padding: 10px; font-size: 0.82rem; font-weight: 700; color: var(--db-dark); display: flex; flex-direction: column; justify-content: center; }
+    .sm-lane small { font-weight: 500; color: var(--muted); font-size: 0.74rem; margin-top: 4px; line-height: 1.3; }
+    .sm-card { background: #ffffff; border: 1px solid #d5e0ee; border-top: 3px solid var(--db-blue); border-radius: 8px; padding: 9px 10px; font-size: 0.82rem; line-height: 1.4; box-shadow: 0 2px 4px rgba(15,23,42,0.05); }
+    .sm-card.qw { border-top-color: #16a34a; background: #fafffc; }
+    .sm-card.db1 { border-top-color: #0284c7; background: #f7fcff; }
+    .sm-card.fail { border-top-color: #c62828; background: #fffafa; }
+    .sm-card.err { border-top-color: #d97706; background: #fffdf7; }
+    .sm-card .ctitle { font-weight: 700; color: var(--db-dark); margin-bottom: 4px; font-size: 0.86rem; }
+    .actorbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
+    .actorbar > div { background: #f7faff; border: 1px solid #d5e0ee; border-radius: 10px; padding: 8px 14px; font-size: 0.88rem; line-height: 1.4; flex: 1; min-width: 200px; }
+    .actorbar b { display: block; color: var(--db-blue); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .paths-title { margin: 18px 0 0; font-size: 0.8rem; font-weight: 800; color: var(--db-blue); text-transform: uppercase; letter-spacing: 0.04em; }
+    .journey-chip { display: inline-block; background: var(--db-blue); color: #fff; border-radius: 6px; padding: 2px 8px; font-size: 0.78rem; font-weight: 700; margin-right: 6px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="slide">
+    <div class="slide-header">
+        <h2>Control RCTLDEF0001120 &ndash; Access Concept Verification</h2>
+        <p>Onboarding to License to Change (LtC): user journeys</p>
+    </div>
+    <div class="slide-body title-slide">
+        <span class="kicker">LtC Control Modernisation</span>
+        <h1>Fully automated: checked daily, closed with evidence, and the dbUnity-1 control closes by itself</h1>
+        <div class="sub">Persona &rarr; Goal &rarr; User interaction &rarr; Information presented &rarr; Decision / action &rarr; Outcome</div>
+        <span class="tag">Executive Summary</span><span class="tag">The Control</span><span class="tag">Today</span><span class="tag">What Users Expect</span><span class="tag">J1: Check Status</span><span class="tag">J2: Get It Recognised</span><span class="tag">J3: dbUnity-1 Closes</span><span class="tag">J4: Reverts</span><span class="tag">Handover &amp; Roadmap</span>
+        <p class="small">Status: draft for stakeholder discussion &middot; November 2026</p>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="slide-header">
+        <h2>Executive Summary &ndash; Business Overview</h2>
+        <p>What Control RCTLDEF0001120 is about, why it exists, and how LtC transforms the experience</p>
+    </div>
+    <div class="slide-body">
+        <div class="big-box" style="margin-top:0">
+            <strong>What this control is about:</strong> Control <b>RCTLDEF0001120 (Access Concept Verification)</b> ensures that every in-scope application with a Confidentiality or Integrity criticality rating of <b>Medium or higher</b> has a completed, up-to-date <b>Access Concept document in IDAHO/IAC</b> defining its roles, entitlements, and access governance model before going live. The control is <b>100% automated</b> in LtC with no manual sign-off or manual evidence upload.
+        </div>
+        <div class="grid3">
+            <div class="card">
+                <strong>Business Purpose &amp; Pre-Conditions</strong>
+                <ul>
+                    <li>Confirms the application&rsquo;s role and access design is documented and approved in IDAHO/IAC prior to production go-live.</li>
+                    <li>Evaluated only when <b>RACER #19 (RCTLDEF0000019) is Compliant</b> (with no open exceptions) and the <b>Planned Production Date is within 30 days</b>.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <strong>Automated IDAHO/IAC &amp; Freshness Checks</strong>
+                <ul>
+                    <li>Daily check against IDAHO/IAC for qualifying statuses: <code>MIGRATED_COMPLETED</code>, <code>MIGRATED</code>, or <code>CMPLTD</code>.</li>
+                    <li>Enforces document freshness via <code>RecordCreationDate</code>: within <b>6 months</b> for High/Medium criticality and within <b>12 months</b> for Low/Minor criticality.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <strong>Zero-Touch Closure Across LtC &amp; dbUnity-1</strong>
+                <ul>
+                    <li>Evaluated once at the application level for Onboarding (On-premise and Cloud).</li>
+                    <li>While <b>dbUnity-1</b> remains active, LtC automatically closes the corresponding dbUnity-1 release control once the application is Compliant.</li>
+                </ul>
+            </div>
+        </div>
+        <table>
+            <thead>
+                <tr><th style="width:28%">Persona</th><th>What they gain from Control 1120 in LtC</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><b>ITAO / Delegate</b></td><td>&ldquo;I can see whether my application is Compliant and, if not, the exact reason (RACER #19 open, production date &gt; 30 days out, IDAHO/IAC status, or stale record), and it clears automatically once fixed.&rdquo;</td></tr>
+                <tr><td><b>Release Manager / Product Owner</b></td><td>&ldquo;The open dbUnity-1 control for Access Concept is closed automatically once LtC confirms the application is Compliant.&rdquo;</td></tr>
+                <tr><td><b>Access Governance Control Owner</b></td><td>&ldquo;100% automated evidence from IDAHO/IAC, strict 6m/12m freshness enforcement, and a complete audit trail of every closure and reversion.&rdquo;</td></tr>
+                <tr><td><b>Governance Reviewer / Auditor</b></td><td>&ldquo;Full visibility into the status, IDAHO/IAC record date, and pre-condition evaluation history without manual chasing.&rdquo;</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="slide-header">
+        <h2>1. The Control and What &ldquo;Compliant&rdquo; Means</h2>
+        <p>Has an Access Concept document been completed for the application instance?</p>
+    </div>
+    <div class="slide-body">
+        <div class="hero">
+            <table style="margin-top:0">
+                <tbody>
+                    <tr><td>Control ID</td><td>RCTLDEF0001120 (dbGRC / IRM: IRC-CD-1001596 <span class="small">&ndash; interim, mapped to multiple controls</span>)</td></tr>
+                    <tr><td>Control Name</td><td>Access Concept Verification</td></tr>
+                    <tr><td>Owners</td><td>Corina Poncu-Lazarean, Peter Kalmar (Access Governance)</td></tr>
+                    <tr><td>Licenses</td><td>Onboarding (On-premise), Onboarding (Cloud). Operational is out of scope</td></tr>
+                    <tr><td>Criticality gate</td><td>Confidentiality and/or Integrity of Medium or higher</td></tr>
+                    <tr><td>Source</td><td>IDAHO/IAC: status and <code>RecordCreationDate</code></td></tr>
+                    <tr><td>Automation</td><td>Daily, all criticality levels. No manual sign-off or manual evidence</td></tr>
+                </tbody>
+            </table>
+            <div>
+                <div class="big-box">
+                    <strong>Compliant</strong> only when RACER #19 is Compliant with no open exception, the Planned Production Date is within 30 days, and IDAHO/IAC shows <b>MIGRATED_COMPLETED</b>, <b>MIGRATED</b> or <b>CMPLTD</b> with a <b>fresh</b> record.
+                </div>
+                <div class="card" style="margin-top:16px">
+                    <strong>Freshness of <code>RecordCreationDate</code> (inclusive)</strong>
+                    <ul><li>High / Medium: within 6 months</li><li>Low / Minor: within 12 months</li></ul>
+                </div>
+            </div>
+        </div>
+        <div class="grid2">
+            <div class="card"><strong>In scope</strong><ul><li><b>DEV:</b> always. G358 is never checked</li><li><b>PRD:</b> in G358-3 or G358-4, and not in G358-5 or G358-6 (exclusion wins)</li></ul></div>
+            <div class="card"><strong>Status model</strong><ul><li>Control status: <b>Compliant</b> or <b>Non-Compliant</b></li><li>Starting annotation: <em>Not Initiated</em> (provisional name)</li><li>Exception and Not applicable count as Compliant</li></ul></div>
+        </div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="slide-header">
+        <h2>2. Today&rsquo;s Experience</h2>
+        <p>People confirm the Access Concept, and every release has its own dbUnity-1 control</p>
+    </div>
+    <div class="slide-body">
+        <div class="grid3" style="margin-top:0">
+            <div class="card"><strong>ITAO</strong>It is hard to see why a control is still open: RACER #19, the production date, or the Access Concept record.</div>
+            <div class="card"><strong>Release Manager</strong>Signs off the dbUnity-1 control by hand, release after release.</div>
+            <div class="card"><strong>Control Owner / Auditor</strong>An old Access Concept can be accepted without anyone checking how old it is.</div>
+        </div>
+        <div class="big-box" style="margin-top:16px">
+            <strong>With LtC:</strong> one status per application, kept current by a daily check, with the reason shown. While dbUnity-1 is in use, its control closes by itself when the application is Compliant.
+        </div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="slide-header">
+        <h2>3. What Each User Expects from LtC</h2>
+        <p>Four personas, plus design rules</p>
+    </div>
+    <div class="slide-body">
+        <div class="grid4" style="margin-top:0">
+            <div class="card" style="border-top:4px solid #0056b3"><strong>ITAO / Delegate</strong><span class="quote">&ldquo;I see whether I am Compliant and exactly why not. It clears without chasing anyone.&rdquo;</span></div>
+            <div class="card" style="border-top:4px solid #0284c7"><strong>Release Manager / Product Owner</strong><span class="quote">&ldquo;The dbUnity-1 control is closed automatically once the application is Compliant in LtC.&rdquo;</span></div>
+            <div class="card" style="border-top:4px solid #16a34a"><strong>Access Governance Control Owner</strong><span class="quote">&ldquo;Automated-only evidence, clear freshness rules, and a trail for every closure and reversal.&rdquo;</span></div>
+            <div class="card" style="border-top:4px solid #7c3aed"><strong>Governance Reviewer / Auditor</strong><span class="quote">&ldquo;Status, evidence, record date and reasons, without asking anyone.&rdquo;</span></div>
+        </div>
+        <div class="grid2">
+            <div class="card"><strong>Design rules</strong><ul><li><b>Fully automated:</b> no manual sign-off or evidence.</li><li><b>Right time:</b> only once RACER #19 is closed and the production date is within 30 days.</li><li><b>Fresh evidence only.</b></li><li><b>Always explain</b> a Non-Compliant result.</li></ul></div>
+            <div class="card"><strong>More design rules</strong><ul><li><b>Keeps checking after closure.</b> A later bad result reverts the control.</li><li><b>dbUnity-1 follows LtC:</b> never closed without evidence or on partial information. A later reversal does not reopen it.</li><li><b>Two statuses only,</b> with annotations explaining why.</li></ul></div>
+        </div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="slide-header">
+        <h2>4. The Four User Journeys</h2>
+        <p>Each journey is led by a person. Schedulers and events are triggers, not journeys</p>
+    </div>
+    <div class="slide-body">
+        <table style="margin-top:0">
+            <thead><tr><th>Journey</th><th>Persona</th><th>Goal</th><th>Stories</th></tr></thead>
+            <tbody>
+                <tr><td><span class="journey-chip">J1</span>Check my application&rsquo;s Access Concept status</td><td>ITAO, Control Owner, Auditor</td><td>Know the status, the reason and the evidence</td><td>S1, S2, S4</td></tr>
+                <tr><td><span class="journey-chip">J2</span>Get the Access Concept recognised and see it clear</td><td>ITAO / Delegate</td><td>Reach Compliant without manual effort</td><td>S2, S3</td></tr>
+                <tr><td><span class="journey-chip">J3</span>My dbUnity-1 control closes by itself</td><td>Release Manager / Product Owner</td><td>No manual chasing in dbUnity-1</td><td>S5</td></tr>
+                <tr><td><span class="journey-chip">J4</span>A Compliant control reverts</td><td>ITAO, Control Owner</td><td>Understand and fix a reversal</td><td>S3</td></tr>
+            </tbody>
+        </table>
+        <div class="card" style="margin-top:16px">
+            <strong>How LtC keeps the status current (supporting capability, no user needed)</strong>
+            <table style="margin-top:6px">
+                <thead><tr><th>Trigger</th><th>Serves</th><th>What the user sees</th></tr></thead>
+                <tbody>
+                    <tr><td>Scope evaluation, re-run if G358 membership changes</td><td>J1</td><td>The control appears only where it applies</td></tr>
+                    <tr><td>Daily evaluation (RACER #19, 30-day gate, IDAHO/IAC, freshness)</td><td>J1, J2, J4</td><td>Status, evidence and reason stay current</td></tr>
+                    <tr><td>dbUnity-1 pick-up: on a schedule, and when a control is created or updated</td><td>J3</td><td>The control is evaluated without waiting</td></tr>
+                    <tr><td>dbUnity-1 closure with the automated evidence</td><td>J3</td><td>Closed with no manual step</td></tr>
+                </tbody>
+            </table>
+            <div class="small" style="margin-top:8px">Same approach as Control-134. If dbUnity-1 or IDAHO/IAC cannot be reached, nothing is closed, the problem is logged and the next cycle retries.</div>
+        </div>
+    </div>
+</div>
+
+<div id="slideJ1"></div>
+<div id="slideJ2"></div>
+<div id="slideJ3"></div>
+<div id="slideJ4"></div>
+
+<div class="slide">
+    <div class="slide-header">
+        <h2>9. Evaluation Rules at a Glance</h2>
+        <p>What decides Compliant or Non-Compliant on each daily check</p>
+    </div>
+    <div class="slide-body">
+        <table style="margin-top:0">
+            <thead><tr><th>Check</th><th>Passes when</th><th>Otherwise</th></tr></thead>
+            <tbody>
+                <tr><td>1. RACER #19 (RCTLDEF0000019)</td><td>Compliant, with no open exception</td><td>Non-Compliant (Not Initiated). IDAHO/IAC is not queried</td></tr>
+                <tr><td>2. Production date gate</td><td>Planned Production Date within 30 days (inclusive)</td><td>Non-Compliant (Not Initiated)</td></tr>
+                <tr><td>3. IDAHO/IAC status</td><td>MIGRATED_COMPLETED, MIGRATED or CMPLTD</td><td>Non-Compliant: other status (for example IN_PROGRESS) or no record</td></tr>
+                <tr><td>4. Freshness</td><td>High / Medium within 6 months, Low / Minor within 12 months (inclusive)</td><td>Non-Compliant: record stale</td></tr>
+            </tbody>
+        </table>
+        <div class="grid3">
+            <div class="card"><strong>All four pass</strong>Automated evidence is written and the control is <span class="pill green">Compliant</span>.</div>
+            <div class="card"><strong>Keeps running</strong>The daily check continues after closure. A later bad result reverts the control and invalidates the automated evidence.</div>
+            <div class="card"><strong>Reason codes</strong><code>STATUS_NOT_QUALIFYING</code>, <code>IDAHO_RECORD_MISSING</code>, <code>RECORD_STALE</code> for audit.</div>
+        </div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="slide-header">
+        <h2>10. Handover: dbUnity-1 Closure Until Decommissioning</h2>
+        <p>LtC owns the evaluation. dbUnity-1 never closes the control on its own</p>
+    </div>
+    <div class="slide-body">
+        <div class="stage-row">
+            <div class="stage" style="border-color:#7c3aed;background:#f5f3ff"><h4>Now</h4>LtC evaluates the control and closes the dbUnity-1 control with the evidence when the application is Compliant.</div>
+            <div class="arrow">&rarr;</div>
+            <div class="stage" style="border-color:#d97706;background:#fffbeb"><h4>While dbUnity-1 is in use</h4>A later reversal is logged in LtC. The dbUnity-1 control stays closed.</div>
+            <div class="arrow">&rarr;</div>
+            <div class="stage" style="border-color:#16a34a;background:#f0fdf4"><h4>Expected end of 2027 (tentatively Sep 2027)</h4>dbUnity-1 is decommissioned. The closure is switched off. The LtC status is unchanged.</div>
+        </div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="slide-header">
+        <h2>11. Roadmap and Proposed Jira Structure</h2>
+        <p>Epic &rarr; Feature &rarr; Stories, organised by journey</p>
+    </div>
+    <div class="slide-body">
+        <div class="card" style="margin-bottom:16px">
+            <strong>Implementation Roadmap</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px">
+                <span class="tag">Phase 1: Scope and metadata (S1, S4)</span>
+                <span class="tag">Phase 2: Pre-conditions and IDAHO/IAC closure, including revert (S2, S3)</span>
+                <span class="tag">Phase 3: dbUnity-1 closure (S5), until decommissioning</span>
+            </div>
+        </div>
+        <div class="grid3" style="margin-top:0">
+            <div class="card" style="border-top:4px solid #16a34a"><strong>Feature A &ndash; Scope &amp; metadata</strong>S1 scope, S4 definition metadata</div>
+            <div class="card" style="border-top:4px solid #0284c7"><strong>Feature B &ndash; Automated evaluation</strong>S2 pre-conditions, S3 IDAHO/IAC closure and revert</div>
+            <div class="card" style="border-top:4px solid #7c3aed"><strong>Feature C &ndash; dbUnity-1 closure</strong>S5 closure from the LtC status (new)</div>
+        </div>
+        <div class="big-box warn" style="margin-top:16px">
+            <strong>Open points:</strong> (1) IRC-CD-1001596 is mapped to several controls, so a control-specific reference is needed; (2) confirm the final name of the starting annotation (&ldquo;Not Initiated&rdquo; for now); (3) align the source stories with the two-status model; (4) who confirms the dbUnity-1 decommissioning.
+        </div>
+    </div>
+</div>
+
+</div>
+
+<script>
+const cell = (t, cls) => `<div class="sm-card ${cls || ''}">${t}</div>`;
+const lane = (t, small) => `<div class="sm-lane">${t}<small>${small}</small></div>`;
+const bb = (n, t) => `<div class="sm-backbone"><span>Step ${n}</span>${t}</div>`;
+
+function journeySlide(c) {
+  const n = c.steps.length;
+  let h = `<div class="slide"><div class="slide-header"><h2>${c.title}</h2><p>${c.sub}</p></div><div class="slide-body">`;
+  h += `<div class="actorbar"><div><b>Persona</b>${c.persona}</div><div><b>Goal</b>${c.goal}</div><div><b>Moment</b>${c.moment}</div><div><b>Stories</b>${c.stories}</div></div>`;
+  h += `<div class="sm-grid" style="grid-template-columns:150px repeat(${n},1fr)"><div class="sm-corner">Steps &rarr;<br/>Rows &darr;</div>` + c.steps.map((t, i) => bb(i + 1, t)).join('');
+  const R = [['User interaction', 'What the person does', 'interaction', ''], ['Information presented', 'What they see', 'info', 'db1'], ['Decision / action', 'What they decide', 'decision', 'qw'], ['Outcome', 'What they get', 'outcome', 'qw']];
+  R.forEach(r => { h += lane(r[0], r[1]) + c.rows[r[2]].map(t => cell(t, r[3])).join(''); });
+  h += '</div>';
+  h += '<div class="paths-title">Other paths</div><div class="grid3" style="margin-top:8px">' + c.paths.map(p => `<div class="sm-card ${p[1]}"><div class="ctitle">${p[0]}</div>${p[2]}</div>`).join('') + '</div>';
+  if (c.note) h += `<div class="big-box ${c.noteCls || ''}" style="margin-top:14px">${c.note}</div>`;
+  h += '</div></div>';
+  document.getElementById(c.mount).innerHTML = h;
+}
+
+journeySlide({
+  mount: 'slideJ1',
+  title: '5. J1 &ndash; Check My Application&rsquo;s Access Concept Status',
+  sub: 'Know the status, the reason and the evidence, without asking anyone',
+  persona: 'ITAO / Delegate, Access Governance Control Owner, Governance Reviewer / Auditor',
+  goal: 'Know the status, the reason and the evidence',
+  moment: 'Onboarding, before Go Live, or an audit',
+  stories: 'S1, S2, S4',
+  steps: ['Open the application&rsquo;s controls', 'Read the detail', 'Read the reason', 'Review the history'],
+  rows: {
+    interaction: ['Opens the application&rsquo;s controls', 'Opens Control 1120', 'Reads why it is Non-Compliant, if it is', 'Opens the history'],
+    info: ['Control 1120 (if in scope), status, last check time', 'Owners, owner group, documentation link. IDAHO/IAC status, <code>RecordCreationDate</code>, freshness result', 'RACER #19 not closed or has an exception; production date over 30 days away; status not qualifying; no record; record stale', 'Every evaluation, closure and reversal with time and reason'],
+    decision: ['Opens the control', 'Decides whether anything needs doing', 'Continues in J2', 'None'],
+    outcome: ['Sees the status at a glance', 'Understands why the status is what it is', 'Clear next step', 'Audit-ready trail']
+  },
+  paths: [
+    ['Not in scope', 'err', 'For example PRD in G358-5 or G358-6, or an Operational license. The control is not shown.'],
+    ['Manual sign-off attempted', 'fail', 'Not available. The control is automated-only.'],
+    ['Never evaluated yet', 'db1', 'Shown as <b>Non-Compliant</b> (Not Initiated), with the reason.']
+  ]
+});
+
+journeySlide({
+  mount: 'slideJ2',
+  title: '6. J2 &ndash; Get the Access Concept Recognised and See It Clear',
+  sub: 'Fix the blocker at its source. The next daily check clears the control',
+  persona: 'ITAO / Delegate',
+  goal: 'Reach Compliant without manual effort',
+  moment: 'The control shows Non-Compliant',
+  stories: 'S2, S3',
+  steps: ['Read the reason', 'Fix the blocker', 'Wait for the daily check', 'Compliant'],
+  rows: {
+    interaction: ['Reads the reason (J1)', 'Closes RACER #19, confirms the production date, or completes or renews the record in IDAHO/IAC', 'Waits for the next daily check', 'Reopens the control'],
+    info: ['The blocking condition', 'RACER #19 status, Planned Production Date, IDAHO/IAC status and <code>RecordCreationDate</code>', 'New status and reason', '<b>Compliant</b>, with automated evidence'],
+    decision: ['Decides what to do', 'Completes it in its own process, or at source', 'None', 'None'],
+    outcome: ['Knows the action', 'Pre-conditions met, qualifying fresh record', 'Status updated automatically', 'Nothing blocked by this application']
+  },
+  paths: [
+    ['Record is IN_PROGRESS', 'fail', 'Stays <b>Non-Compliant</b> until it qualifies.'],
+    ['No record in IDAHO/IAC', 'fail', 'Stays <b>Non-Compliant</b>, whatever the criticality.'],
+    ['Record older than its window', 'err', 'Stays <b>Non-Compliant</b> until the record is renewed. Exactly 6 or 12 months still qualifies.']
+  ]
+});
+
+journeySlide({
+  mount: 'slideJ3',
+  title: '7. J3 &ndash; My dbUnity-1 Control Closes by Itself',
+  sub: 'The open Access Concept control in dbUnity-1 is closed when the application is Compliant in LtC. Applies until dbUnity-1 is decommissioned',
+  persona: 'Release Manager / Product Owner',
+  goal: 'No manual chasing for Access Concept on the release',
+  moment: 'A control is open in dbUnity-1',
+  stories: 'S5',
+  steps: ['Control appears', 'Nothing to do', 'Look at the control', 'Optional: history'],
+  rows: {
+    interaction: ['The control appears in dbUnity-1 for the release', 'Does nothing', 'Opens the control in dbUnity-1', 'Opens the sign-off history'],
+    info: ['Open control (Awaiting Signoff)', 'LtC picks it up on a schedule, and when it is created or updated. It looks at the application&rsquo;s <b>latest LtC status</b>', 'Compliant: closed with the automated evidence. Non-Compliant: still open, with the reason', 'Closures with time, application ID and reference'],
+    decision: ['None', 'None', 'If blocked, asks the ITAO to fix it (J2)', 'None'],
+    outcome: ['The control is open', 'No manual attestation needed', 'Closed with no manual step, or closes once Compliant', 'Traceability']
+  },
+  paths: [
+    ['Several applications on the release', 'db1', 'Closes only when <b>all</b> are Compliant, as in 0134.'],
+    ['dbUnity-1 or IDAHO/IAC not reachable', 'err', 'Stays open. Nothing is closed on partial information. The next cycle retries.'],
+    ['Evidence cannot be attached', 'err', 'Stays open and is retried. Never closed without evidence.'],
+    ['Already closed', 'qw', 'Left untouched.']
+  ],
+  note: '<b>Expectation:</b> the open Access Concept control in dbUnity-1 is closed automatically when the application is Compliant as per the latest LtC validation.',
+  noteCls: 'ok'
+});
+
+journeySlide({
+  mount: 'slideJ4',
+  title: '8. J4 &ndash; A Compliant Control Reverts',
+  sub: 'The daily check continues after closure. A later bad result reverts the control',
+  persona: 'ITAO / Delegate (action), Control Owner (oversight)',
+  goal: 'Understand and fix a reversal',
+  moment: 'The daily check returns a non-qualifying result after closure',
+  stories: 'S3',
+  steps: ['See the reversal', 'Fix it at source', 'Control Owner reviews'],
+  rows: {
+    interaction: ['Opens the control', 'Fixes it in IDAHO/IAC', 'Reviews the history'],
+    info: ['<b>Non-Compliant</b> (Not Initiated). Reason: record removed, status no longer qualifying, or record now stale', 'Updated record', 'Earlier automated evidence marked invalid, history retained'],
+    decision: ['Decides what to fix', 'None', 'None'],
+    outcome: ['Knows why', 'Next daily check is <b>Compliant</b>', 'Audit trail intact']
+  },
+  paths: [
+    ['dbUnity-1 control already closed', 'db1', 'It <b>stays closed</b>. The reversal is logged in LtC and shown on the application (same as 0134).'],
+    ['Record removed', 'fail', 'Reason code <code>IDAHO_RECORD_MISSING</code>.'],
+    ['Record now stale', 'err', 'Reason code <code>RECORD_STALE</code>.']
+  ]
+});
+</script>
+</body>
+</html>
