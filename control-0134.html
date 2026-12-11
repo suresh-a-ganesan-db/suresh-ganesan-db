@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Control RCTLDEF0000134 – LtC Onboarding: User Journeys</title>
+<style>
+    :root {
+        --db-blue: #0056b3;
+        --db-dark: #1d2d3d;
+        --bg: #f4f7fb;
+        --panel: #ffffff;
+        --muted: #57657a;
+        --line: #dfe5ee;
+        --green: #2e7d32;
+        --amber: #b7791f;
+        --red: #c62828;
+        --shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: var(--db-dark); background: var(--bg); }
+    .container { max-width: 1240px; margin: 0 auto; padding: 32px 20px 60px; }
+    .slide { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); margin-bottom: 32px; overflow: hidden; }
+    .slide-header { background: linear-gradient(90deg, var(--db-blue), #1d6fc7); color: #fff; padding: 22px 28px; }
+    .slide-header h2 { margin: 0; font-size: 1.9rem; font-weight: 700; }
+    .slide-header p { margin: 8px 0 0; opacity: 0.92; font-size: 1rem; }
+    .slide-body { padding: 26px 28px 28px; }
+    .kicker { display: inline-block; background: #eaf2ff; border: 1px solid #cfe0ff; color: var(--db-blue); border-radius: 999px; padding: 6px 12px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 12px; }
+    .big-box { background: #f7faff; border-left: 5px solid var(--db-blue); border-radius: 8px; padding: 16px 20px; line-height: 1.6; font-size: 1.02rem; }
+    .big-box.warn { background: #fffaf0; border-left-color: #d97706; }
+    .big-box.ok { background: #f0fdf4; border-left-color: #16a34a; }
+    .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: start; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+    .card { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 16px; line-height: 1.5; font-size: 0.97rem; }
+    .card strong { display: block; margin-bottom: 6px; color: var(--db-blue); }
+    .card ul { margin: 6px 0 0; padding-left: 18px; }
+    .tag { display: inline-block; background: #edf6ff; color: var(--db-blue); border: 1px solid #d5e8ff; border-radius: 999px; padding: 5px 10px; font-size: 0.78rem; font-weight: 700; margin: 0 8px 8px 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.95rem; }
+    th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #eef4fb; color: var(--db-blue); }
+    td:first-child { font-weight: 600; background: #fafcff; }
+    .stage-row { display: flex; align-items: stretch; gap: 10px; margin-top: 14px; }
+    .stage { flex: 1; border: 2px solid; border-radius: 10px; padding: 14px; font-size: 0.95rem; line-height: 1.45; }
+    .stage h4 { margin: 0 0 6px; font-size: 1rem; }
+    .arrow { align-self: center; font-size: 1.8rem; color: var(--db-blue); }
+    .pill { display: inline-block; border-radius: 999px; padding: 3px 10px; font-size: 0.8rem; font-weight: 700; }
+    .pill.green { background: #dcfce7; color: #166534; } .pill.amber { background: #fef3c7; color: #92400e; } .pill.red { background: #fee2e2; color: #991b1b; }
+    .title-slide { text-align: left; padding: 54px 40px; }
+    .title-slide h1 { font-size: 2.4rem; margin: 6px 0 8px; color: var(--db-dark); }
+    .title-slide .sub { font-size: 1.2rem; color: var(--muted); margin-bottom: 22px; }
+    .small { font-size: 0.85rem; color: var(--muted); }
+    .quote { font-style: italic; color: var(--db-dark); }
+    .sm-grid { display: grid; gap: 8px; align-items: stretch; margin-top: 12px; }
+    .sm-backbone { background: linear-gradient(180deg, #0056b3, #15437a); color: #fff; border-radius: 8px; padding: 10px 8px; font-size: 0.82rem; font-weight: 700; text-align: center; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
+    .sm-backbone span { font-size: 0.7rem; opacity: 0.85; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px; }
+    .sm-corner { display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.8rem; color: var(--db-blue); text-transform:uppercase; background:#eef4fb; border-radius:8px; padding:8px; text-align:center; }
+    .sm-lane { background: #eef4fb; border: 1px solid #cfe0ff; border-left: 4px solid var(--db-blue); border-radius: 8px; padding: 10px; font-size: 0.82rem; font-weight: 700; color: var(--db-dark); display: flex; flex-direction: column; justify-content: center; }
+    .sm-lane small { font-weight: 500; color: var(--muted); font-size: 0.74rem; margin-top: 4px; line-height: 1.3; }
+    .sm-card { background: #ffffff; border: 1px solid #d5e0ee; border-top: 3px solid var(--db-blue); border-radius: 8px; padding: 9px 10px; font-size: 0.82rem; line-height: 1.4; box-shadow: 0 2px 4px rgba(15,23,42,0.05); }
+    .sm-card.qw { border-top-color: #16a34a; background: #fafffc; }
+    .sm-card.db1 { border-top-color: #0284c7; background: #f7fcff; }
+    .sm-card.fail { border-top-color: #c62828; background: #fffafa; }
+    .sm-card.err { border-top-color: #d97706; background: #fffdf7; }
+    .sm-card .ctitle { font-weight: 700; color: var(--db-dark); margin-bottom: 4px; font-size: 0.86rem; }
+    .actorbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
+    .actorbar > div { background: #f7faff; border: 1px solid #d5e0ee; border-radius: 10px; padding: 8px 14px; font-size: 0.88rem; line-height: 1.4; flex: 1; min-width: 200px; }
+    .actorbar b { display: block; color: var(--db-blue); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .paths-title { margin: 18px 0 0; font-size: 0.8rem; font-weight: 800; color: var(--db-blue); text-transform: uppercase; letter-spacing: 0.04em; }
+    .journey-chip { display: inline-block; background: var(--db-blue); color: #fff; border-radius: 6px; padding: 2px 8px; font-size: 0.78rem; font-weight: 700; margin-right: 6px; }
+    .sm-grid.wb .sm-backbone { color: #1d2d3d; background: var(--wb); }
+    .copybar { display: flex; gap: 10px; align-items: center; margin: 0 0 12px; flex-wrap: wrap; }
+    .copybtn { border: 1px solid var(--db-blue); background: #fff; color: var(--db-blue); border-radius: 8px; padding: 6px 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .copybtn:hover { background: #eaf2ff; }
+    .copymsg { font-size: 0.8rem; color: var(--green); font-weight: 600; }
+    @media print { .copybar { display: none; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ================= TITLE ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>Control RCTLDEF0000134 – Mandatory Metadata in Waltz</h2>
+        <p>Onboarding to License to Change (LtC): user journeys</p>
+    </div>
+    <div class="slide-body title-slide">
+        <span class="kicker">LtC Control Modernisation</span>
+        <h1>From a check per release to one compliance status per application</h1>
+        <div class="sub">Persona &rarr; Goal &rarr; User interaction &rarr; Information presented &rarr; Decision / action &rarr; Outcome</div>
+        <span class="tag">Executive Summary</span><span class="tag">The Control</span><span class="tag">Today</span><span class="tag">What Users Expect</span><span class="tag">J1: Check Status</span><span class="tag">J2: Fix a Failure</span><span class="tag">J3: Release Closes by Itself</span><span class="tag">J4: Can This Be Deployed?</span><span class="tag">Handover &amp; Roadmap</span>
+        <p class="small">Status: draft for stakeholder discussion &middot; November 2026</p>
+    </div>
+</div>
+
+<!-- ================= EXECUTIVE SUMMARY ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>Executive Summary &ndash; Business Overview</h2>
+        <p>What Control RCTLDEF0000134 is about, why it exists, and how LtC transforms the experience</p>
+    </div>
+    <div class="slide-body">
+        <div class="big-box" style="margin-top:0">
+            <strong>What this control is about:</strong> Control <b>RCTLDEF0000134 (IRC-CD-1001280), Mandatory Metadata in Waltz</b>, ensures every application maintains accurate, up-to-date architecture and logical data-flow metadata in <b>Waltz</b>, the bank&rsquo;s system of record for application architecture and data lineage. It is a <b>100% automated, preventive Data Governance control</b> that blocks non-compliant releases from deploying to production.
+        </div>
+        <div class="grid3">
+            <div class="card">
+                <strong>Business Purpose &amp; Regulatory Drivers</strong>
+                <ul>
+                    <li><b>BCBS239:</b> Enforces authoritative end-to-end data lineage across upstream and downstream applications.</li>
+                    <li><b>Federal Reserve Commitment:</b> Requires at least 95% annual attestation of critical logical flows.</li>
+                    <li><b>Architecture Governance (PGS):</b> Eliminates unknown or deprecated data flows and enforces Architecture Holds.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <strong>The Shift: Release-Level &rarr; Application-Level</strong>
+                <ul>
+                    <li><b>Today (dbUnity-1):</b> Checked repeatedly <i>per release</i> &mdash; the same application is validated and evidenced over and over for every release ticket.</li>
+                    <li><b>In LtC:</b> Checked <i>once per application</i> continuously against Waltz. When the application is Compliant, open release controls close automatically.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <strong>Why Control 0134 Moves First</strong>
+                <ul>
+                    <li>Already 100% automated via the Waltz API with deterministic pass/fail criteria.</li>
+                    <li>Zero manual attestation or manual evidence review required.</li>
+                    <li>Minimal business process disruption with immediate time-savings for ITAOs and Release Managers.</li>
+                </ul>
+            </div>
+        </div>
+        <table>
+            <thead>
+                <tr><th style="width:28%">Persona</th><th>What they gain from Control 0134 in LtC</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><b>ITAO / Delegate</b></td><td>&ldquo;I can see whether my application is compliant in Waltz, exactly which flow or attestation is failing, and when I fix it in Waltz the status clears without chasing anyone.&rdquo;</td></tr>
+                <tr><td><b>Release Manager / Product Owner</b></td><td>&ldquo;Open Control-0134 tasks on my release in dbUnity-1 are validated and <b>closed automatically</b> once all applications on the release are Compliant in LtC.&rdquo;</td></tr>
+                <tr><td><b>Change Manager</b></td><td>&ldquo;I ask once and LtC tells me whether the deployment is permitted or blocked and why.&rdquo;</td></tr>
+                <tr><td><b>Governance Reviewer / Auditor</b></td><td>&ldquo;I can see the current status, the automated Waltz evidence snapshot, and the full compliance history without asking anyone.&rdquo;</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ================= 1. CONTROL ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>1. The Control and What &ldquo;Compliant&rdquo; Means</h2>
+        <p>A fully automated, release-blocking Data Governance control, driven by regulation</p>
+    </div>
+    <div class="slide-body">
+        <div class="hero">
+            <table style="margin-top:0">
+                <tbody>
+                    <tr><td>Control ID</td><td>RCTLDEF0000134 (dbGRC / IRM: IRC-CD-1001280)</td></tr>
+                    <tr><td>Control Name</td><td>Mandatory Metadata in Waltz</td></tr>
+                    <tr><td>License</td><td>Data Governance</td></tr>
+                    <tr><td>Type</td><td>Preventive, mandatory release gate</td></tr>
+                    <tr><td>Automation</td><td>100% automated, no manual verification or closure</td></tr>
+                    <tr><td>Owner</td><td>Group Architecture</td></tr>
+                    <tr><td>Release types</td><td>New, Normal, GCP New / Migration / Normal / Rehost</td></tr>
+                </tbody>
+            </table>
+            <div>
+                <div class="big-box">
+                    Every application keeps mandatory architecture metadata in <strong>Waltz</strong>, so the bank has an accurate technology and data landscape.
+                </div>
+                <div class="card" style="margin-top:16px">
+                    <strong>Why it exists</strong>
+                    <ul>
+                        <li>BCBS239: quality of data lineage</li>
+                        <li>Federal Reserve: at least 95% attestation of critical flows</li>
+                        <li>PGS: lower architecture governance risk</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="card" style="margin-top:16px">
+            <strong>An application is Compliant only when Waltz confirms all of these. Anything else is Non-Compliant.</strong>
+            <ul>
+                <li>Logical flows are documented</li>
+                <li>No flow has an UNKNOWN or a DEPRECATED data type</li>
+                <li>Flows were attested in the last 365 days</li>
+                <li>No Architecture Hold</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- ================= 2. TODAY ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>2. Today&rsquo;s Experience</h2>
+        <p>Checked for every release, so the same application is validated again and again</p>
+    </div>
+    <div class="slide-body">
+        <div class="stage-row">
+            <div class="stage" style="border-color:#3b82f6;background:#eff6ff"><h4>1. Release created</h4>A Control-134 control appears in dbUnity-1 as <b>Awaiting Signoff</b>.</div>
+            <div class="arrow">&rarr;</div>
+            <div class="stage" style="border-color:#7c3aed;background:#f5f3ff"><h4>2. Platform checks Waltz</h4>The SDLC Platform checks every application on the release.</div>
+            <div class="arrow">&rarr;</div>
+            <div class="stage" style="border-color:#16a34a;background:#f0fdf4"><h4>3a. All pass</h4>Evidence is attached and the control is <b>Completed</b>.</div>
+            <div class="arrow">&rarr;</div>
+            <div class="stage" style="border-color:#d97706;background:#fffbeb"><h4>3b. Any fails</h4>The control stays <b>Awaiting Signoff</b> and is checked again.</div>
+        </div>
+        <div class="grid3">
+            <div class="card"><strong>ITAO</strong>A failure shows up on a release, not on the application that owns the problem. There is no single place to see an application&rsquo;s status.</div>
+            <div class="card"><strong>Release Manager</strong>The same application is validated and evidenced once per release. It is hard to see why a control is still open.</div>
+            <div class="card"><strong>Change Manager / Auditor</strong>Other systems cannot ask for the result. Evidence is spread across releases.</div>
+        </div>
+        <div class="big-box" style="margin-top:16px">
+            <strong>What stays the same:</strong> the validation rules. <strong>What changes:</strong> the check is done <em>once per application</em>, LtC keeps it current, and the result is <em>shared</em> with dbUnity-1, the views and the deployment check.
+        </div>
+    </div>
+</div>
+
+<!-- ================= 3. EXPECTATIONS ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>3. What Each User Expects from LtC</h2>
+        <p>Four personas, four expectations</p>
+    </div>
+    <div class="slide-body">
+        <div class="grid4" style="margin-top:0">
+            <div class="card" style="border-top:4px solid #0056b3"><strong>ITAO / Delegate</strong><span class="quote">&ldquo;I can see whether my application is compliant and why not. When I fix it, the status clears without chasing anyone.&rdquo;</span></div>
+            <div class="card" style="border-top:4px solid #0284c7"><strong>Release Manager / Product Owner</strong><span class="quote">&ldquo;Open Control-134 controls on my release in dbUnity-1 are validated and closed automatically once <b>all applications on the release</b> are Compliant in the latest LtC validation.&rdquo;</span></div>
+            <div class="card" style="border-top:4px solid #16a34a"><strong>Change Manager</strong><span class="quote">&ldquo;I ask once and LtC tells me whether the deployment is blocked, and why.&rdquo;</span></div>
+            <div class="card" style="border-top:4px solid #7c3aed"><strong>Governance Reviewer / Auditor</strong><span class="quote">&ldquo;I can see the status, the evidence and the full history without asking anyone.&rdquo;</span></div>
+        </div>
+        <div class="grid2">
+            <div class="card">
+                <strong>Design rules that follow</strong>
+                <ul>
+                    <li><b>One status per application:</b> Compliant or Non-Compliant. Not yet checked counts as Non-Compliant.</li>
+                    <li><b>LtC keeps it current by itself.</b> No user has to start a check.</li>
+                    <li><b>dbUnity-1 controls close automatically</b> when every application on the release is Compliant. If any is not, nothing is closed.</li>
+                    <li><b>Evidence first:</b> never closed without passing evidence.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <strong>More design rules</strong>
+                <ul>
+                    <li><b>No false Compliant:</b> if Waltz or dbUnity-1 cannot be reached, the last status is kept, the problem is logged and the check is retried.</li>
+                    <li><b>Every linked application is known to LtC.</b> None is out of scope.</li>
+                    <li><b>Deployment decisions come from the LtC status only.</b></li>
+                    <li><b>One owner at a time:</b> SDLC Platform or LtC, never both.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= 4. JOURNEY OVERVIEW ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>4. The Four User Journeys</h2>
+        <p>Each journey is led by a person. Schedulers and events are triggers that serve a journey, not journeys</p>
+    </div>
+    <div class="slide-body">
+        <table style="margin-top:0">
+            <thead><tr><th>Journey</th><th>Persona</th><th>Goal</th><th>Stories</th></tr></thead>
+            <tbody>
+                <tr><td><span class="journey-chip">J1</span>Check an application&rsquo;s Control-134 status</td><td>ITAO, License owner, Auditor</td><td>Know the status, why, and have the proof</td><td>S1, S4, S5, S16</td></tr>
+                <tr><td><span class="journey-chip">J2</span>Fix a failure and see it clear</td><td>ITAO / Delegate</td><td>Get the application Compliant so nothing is blocked</td><td>S2, S3c, S3d</td></tr>
+                <tr><td><span class="journey-chip">J3</span>My release&rsquo;s Control-134 closes by itself</td><td>Release Manager / Product Owner</td><td>No manual chasing for Control-134 on the release</td><td>S3e, S3b</td></tr>
+                <tr><td><span class="journey-chip">J4</span>Can this change be deployed?</td><td>Change Manager</td><td>A clear go / no-go with a reason</td><td>S15, S6</td></tr>
+            </tbody>
+        </table>
+        <div class="card" style="margin-top:16px">
+            <strong>How LtC keeps the status current (supporting capability, no user needed)</strong>
+            <table style="margin-top:6px">
+                <thead><tr><th>Trigger</th><th>Serves</th><th>What the user sees</th></tr></thead>
+                <tbody>
+                    <tr><td>Scheduled check of every in-scope application (S3a)</td><td>J1, J3</td><td>Status is current without any action</td></tr>
+                    <tr><td>An action in Waltz, such as an attestation (S3d)</td><td>J2, J3</td><td>Status updates soon after the fix</td></tr>
+                    <tr><td><b>Refresh now</b> on the LtC panel (S3c)</td><td>J2, J3</td><td>Fresh status on request</td></tr>
+                    <tr><td>Control created or updated in dbUnity-1 (S3b)</td><td>J3</td><td>The control is evaluated without waiting for the schedule</td></tr>
+                </tbody>
+            </table>
+            <div class="small" style="margin-top:8px"><b>How fresh is &ldquo;the latest LtC validation&rdquo;?</b> The scheduled check reuses a status updated within the last day, otherwise it validates again. Refresh now, a Waltz action or a dbUnity-1 control being created or updated always triggers a fresh validation.</div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= JOURNEY SLIDES (generated) ================= -->
+<div id="slideJ1"></div>
+<div id="slideJ2"></div>
+<div id="slideJ3"></div>
+<div id="slideJ4"></div>
+
+<!-- ================= HANDOVER ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>9. Handover from SDLC Platform: One Owner at a Time</h2>
+        <p>The SDLC Platform continues for other controls. Only Control-134 moves to LtC</p>
+    </div>
+    <div class="slide-body">
+        <div class="stage-row">
+            <div class="stage" style="border-color:#7c3aed;background:#f5f3ff"><h4>Stage 1: Today</h4>The SDLC Platform checks Control-134 and closes the dbUnity-1 controls.</div>
+            <div class="arrow">&rarr;</div>
+            <div class="stage" style="border-color:#d97706;background:#fffbeb"><h4>Stage 2: Handover</h4>One switch makes LtC the owner for Control-134. The SDLC Platform stops acting on it. No overlapping period.</div>
+            <div class="arrow">&rarr;</div>
+            <div class="stage" style="border-color:#16a34a;background:#f0fdf4"><h4>Stage 3: Later</h4>dbUnity-1 is retired only when <b>all controls</b> are in LtC and <b>DPR</b> is live. Until then LtC closes the Control-134 controls in dbUnity-1.</div>
+        </div>
+        <div class="grid3">
+            <div class="card"><strong>Single owner</strong>For each application and control, either the SDLC Platform or LtC automates it, never both.</div>
+            <div class="card"><strong>History kept</strong>Earlier SDLC Platform results stay available for audit. Cut-over shows no overlap.</div>
+            <div class="card"><strong>Repeatable</strong>The same handover is reused for each further control moving to LtC.</div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= ROADMAP ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>10. Roadmap and Proposed Jira Structure</h2>
+        <p>Epic &rarr; Feature &rarr; Two groups of stories, organised by journey</p>
+    </div>
+    <div class="slide-body">
+        <div class="card" style="margin-bottom:16px">
+            <strong>Implementation Roadmap</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px">
+                <span class="tag">Phase 1: Control-134 in LtC: status, validation, evidence, views, automatic closure in dbUnity-1</span>
+                <span class="tag">Phase 2: Deployment status for DPR and Change</span>
+                <span class="tag">Phase 3: Full mandatory control set, dashboards, reporting</span>
+                <span class="tag">Phase 4: Handover from SDLC Platform; dbUnity-1 retired once all controls are in LtC and DPR is live</span>
+            </div>
+        </div>
+        <div class="grid2" style="margin-top:0">
+            <div class="card" style="border-top:4px solid #16a34a">
+                <strong>Group 1 &ndash; LtC Core (Quick Wins) <span class="pill green" style="float:right">LtC</span></strong>
+                <ul>
+                    <li><b>Foundation:</b> S1 application status; S2 what Compliant means</li>
+                    <li><b>J1:</b> S4 evidence, reasons, history; S5 Application and License views; S16 dbGRC / IRM number</li>
+                    <li><b>J2:</b> S3c Refresh now; S3d re-check after a Waltz action</li>
+                    <li><b>J3:</b> S3e automatic closure in dbUnity-1; S3b evaluate on dbUnity-1 create / update</li>
+                    <li><b>Supporting:</b> S3a scheduled check</li>
+                    <li><b>J4 (Phase 2):</b> S15 one deployment-status answer; S6 status for other systems</li>
+                </ul>
+            </div>
+            <div class="card" style="border-top:4px solid #7c3aed">
+                <strong>Group 2 &ndash; SDLC Platform Switch-off <span class="pill red" style="float:right">SDLC + LtC</span></strong>
+                <ul>
+                    <li><b>S9:</b> One owner switch per control and application</li>
+                    <li><b>S10:</b> SDLC Platform stops Control-134 automation</li>
+                    <li><b>S11:</b> SDLC Platform does not act on controls closed by LtC</li>
+                    <li><b>S12:</b> Keep old results; verify zero overlap</li>
+                    <li><b>S13:</b> Reusable handover pattern</li>
+                    <li><b>T14:</b> Agree sequence and cut-over date</li>
+                </ul>
+            </div>
+        </div>
+        <div class="big-box warn" style="margin-top:16px">
+            <strong>Open points:</strong> (1) four journeys, or restore the earlier six; (2) evidence format in dbUnity-1 (PDF or link); (3) default check frequency; (4) phase for the automatic closure; (5) how Waltz delivers its notification today; (6) source of the dbGRC / IRM number.
+        </div>
+    </div>
+</div>
+
+</div>
+
+<script>
+const cell = (t, cls) => `<div class="sm-card ${cls || ''}">${t}</div>`;
+const lane = (t, small) => `<div class="sm-lane">${t}<small>${small}</small></div>`;
+/* Whiteboard step colours: orange, pink, green, blue, light blue */
+const WB = ['#fdc97b', '#ee95c5', '#c8e49a', '#9ec9f0', '#b7d9f5'];
+const bb = (n, t) => `<div class="sm-backbone" style="--wb:${WB[(n - 1) % WB.length]}"><span>Step ${n}</span>${t}</div>`;
+const strip = h => { const d = document.createElement('div'); d.innerHTML = h; return (d.textContent || '').replace(/\s+/g, ' ').trim(); };
+const ROWS = [['User interaction', 'What the person does', 'interaction', ''], ['Information presented', 'What they see', 'info', 'db1'], ['Decision / action', 'What they decide', 'decision', 'qw'], ['Outcome', 'What they get', 'outcome', 'qw']];
+const CFG = {};
+
+function copyJourney(id, mode) {
+  const c = CFG[id];
+  const head = [strip(c.title), ...c.steps.map((s, i) => 'Step ' + (i + 1) + ': ' + strip(s))];
+  const rows = ROWS.map(r => [r[0], ...c.rows[r[2]].map(strip)]);
+  let text, html = null;
+  if (mode === 'list') {
+    text = `${strip(c.title)}\nPersona: ${strip(c.persona)}\nGoal: ${strip(c.goal)}\nMoment: ${strip(c.moment)}\n\n` +
+      c.steps.map((s, i) => `Step ${i + 1}: ${strip(s)}\n` + ROWS.map(r => `  ${r[0]}: ${strip(c.rows[r[2]][i])}`).join('\n')).join('\n\n') +
+      '\n\nOther paths:\n' + c.paths.map(p => `- ${strip(p[0])}: ${strip(p[2])}`).join('\n');
+  } else {
+    text = [head, ...rows].map(r => r.join('\t')).join('\n');
+    html = '<table border="1" cellpadding="4" style="border-collapse:collapse">' + [head, ...rows].map((r, i) => '<tr>' + r.map(x => i === 0 ? `<th>${x}</th>` : `<td>${x}</td>`).join('') + '</tr>').join('') + '</table>';
+  }
+  const done = () => { const m = document.getElementById('msg_' + id); m.textContent = 'Copied. Paste into Whiteboard, Excel or Word.'; setTimeout(() => m.textContent = '', 3500); };
+  const fallback = () => { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); };
+  if (navigator.clipboard && window.ClipboardItem && html) {
+    navigator.clipboard.write([new ClipboardItem({ 'text/plain': new Blob([text], { type: 'text/plain' }), 'text/html': new Blob([html], { type: 'text/html' }) })]).then(done, fallback);
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else { fallback(); }
+}
+
+/* cfg: mount, title, sub, persona, goal, moment, stories, steps:[title], rows:{interaction[],info[],decision[],outcome[]}, paths:[[title,cls,text]], note */
+function journeySlide(c) {
+  CFG[c.mount] = c;
+  const n = c.steps.length;
+  let h = `<div class="slide"><div class="slide-header"><h2>${c.title}</h2><p>${c.sub}</p></div><div class="slide-body">`;
+  h += `<div class="actorbar"><div><b>Persona</b>${c.persona}</div><div><b>Goal</b>${c.goal}</div><div><b>Moment</b>${c.moment}</div><div><b>Stories</b>${c.stories}</div></div>`;
+  h += `<div class="sm-grid wb" style="grid-template-columns:150px repeat(${n},1fr)"><div class="sm-corner">Steps &rarr;<br/>Rows &darr;</div>` + c.steps.map((t, i) => bb(i + 1, t)).join('');
+  ROWS.forEach(r => { h += lane(r[0], r[1]) + c.rows[r[2]].map(t => cell(t, r[3])).join(''); });
+  h += '</div>';
+  h += '<div class="paths-title">Other paths</div><div class="grid3" style="margin-top:8px">' + c.paths.map(p => `<div class="sm-card ${p[1]}"><div class="ctitle">${p[0]}</div>${p[2]}</div>`).join('') + '</div>';
+  if (c.note) h += `<div class="big-box ${c.noteCls || ''}" style="margin-top:14px">${c.note}</div>`;
+  h += `<div class="copybar" style="margin:40px 0 0;padding-top:14px;border-top:1px dashed var(--line)"><button class="copybtn" onclick="copyJourney('${c.mount}','table')">Copy table (for Whiteboard / Excel)</button><button class="copybtn" onclick="copyJourney('${c.mount}','list')">Copy as text list</button><span class="copymsg" id="msg_${c.mount}"></span></div>`;
+  h += '</div></div>';
+  document.getElementById(c.mount).innerHTML = h;
+}
+
+/* ---------------- J1 ---------------- */
+journeySlide({
+  mount: 'slideJ1',
+  title: '5. J1 &ndash; Check an Application&rsquo;s Control-134 Status',
+  sub: 'Know whether the application is compliant, why not, and have the evidence and history',
+  persona: 'ITAO / Delegate, Data Governance License owner, Governance Reviewer / Auditor',
+  goal: 'Know the status, the reason and the proof, without asking anyone',
+  moment: 'Portfolio monitoring, before a release, an audit or a regulatory request',
+  stories: 'S1, S4, S5, S16',
+  steps: ['Open the Application or License view', 'Open Control-134', 'Open the evidence', 'Open the activity history', 'Open the dbUnity-1 sign-off history'],
+  rows: {
+    interaction: ['Opens the Application view or the Data Governance License view', 'Opens Control-134 for the application', 'Opens the evidence', 'Opens the history', 'Opens the sign-off history'],
+    info: ['Status per application (Compliant / Non-Compliant), time of last check, dbGRC / IRM number IRC-CD-1001280', 'Compliant: evidence reference. Non-Compliant: the failed standards in plain words', 'Application, result, reason, Waltz reference, time', 'Every check and change: how it started, time, before and after, outcome', 'Controls LtC closed: time, application ID, RMG reference'],
+    decision: ['Filters by Control-134 status and picks an application', 'Decides whether anything needs fixing (continues in J2)', 'Downloads or shares it with the reviewer', 'Reviews the trend', 'Confirms the closures'],
+    outcome: ['Sees at a glance which applications need attention', 'Understands why the status is what it is', 'Audit-ready proof', 'Complete audit trail. A later failure never deletes an earlier pass', 'Traceability to dbUnity-1']
+  },
+  paths: [
+    ['Not yet checked', 'err', 'Shown as <b>Non-Compliant</b>, &ldquo;not yet validated&rdquo;, with no evidence.'],
+    ['Last check could not be completed', 'err', 'The previous status stays, with the time of the last successful check.'],
+    ['Another Data Governance control is Non-Compliant', 'fail', 'Control-134 still shows its own status. The overall License status reflects the other control.']
+  ]
+});
+
+/* ---------------- J2 ---------------- */
+journeySlide({
+  mount: 'slideJ2',
+  title: '6. J2 &ndash; Fix a Failure and See It Clear',
+  sub: 'Make the application Compliant so releases and changes are not blocked',
+  persona: 'ITAO / Delegate',
+  goal: 'Application is Compliant for Control-134',
+  moment: 'After seeing a Non-Compliant status (J1), or after a Release Manager reports a release waiting',
+  stories: 'S2, S3c, S3d, S4, S5',
+  steps: ['See the failure', 'Fix it in Waltz', 'Wait or Refresh now', 'Check the new status', 'Release is no longer held up'],
+  rows: {
+    interaction: ['Sees the application is Non-Compliant (J1)', 'Documents flows, replaces UNKNOWN or DEPRECATED data types, re-attests flows or clears an Architecture Hold', 'Waits briefly, or presses <b>Refresh now</b> on the LtC panel', 'Reopens the Control-134 status', 'Nothing to do'],
+    info: ['Failed standards and the reason for each', 'Waltz screens (outside LtC)', 'LtC re-checks automatically after the Waltz action. Refresh now is there if the user does not want to wait', 'New status with the time of the check. If still failing: only the standards that still fail', 'Open dbUnity-1 controls for this application close automatically when every application on the release is Compliant (J3)'],
+    decision: ['Decides what to fix', 'Saves or attests in Waltz', 'Waits or presses Refresh now', 'Fixes the rest, or is done', 'None'],
+    outcome: ['Knows exactly what to do', 'Waltz holds correct metadata', 'A fresh validation is done', 'Compliant, or the remaining work is clear', 'Nothing blocked by this application']
+  },
+  paths: [
+    ['Still failing', 'fail', 'Status stays <b>Non-Compliant</b> and shows only the standards that still fail.'],
+    ['Waltz not reachable during the re-check', 'err', 'The user is told the check could not be completed. The last status is kept and LtC retries.'],
+    ['Refresh now just after a pass', 'db1', 'Always a fresh validation. A stored status is never reused for a user request.']
+  ]
+});
+
+/* ---------------- J3 ---------------- */
+journeySlide({
+  mount: 'slideJ3',
+  title: '7. J3 &ndash; My Release&rsquo;s Control-134 Closes by Itself in dbUnity-1',
+  sub: 'Open Control-134 controls are validated and closed automatically when all applications on the release are Compliant in the latest LtC validation',
+  persona: 'Release Manager / Product Owner',
+  goal: 'No manual chasing for Control-134 on the release',
+  moment: 'A release is created or updated in dbUnity-1',
+  stories: 'S3e, S3b, S3a, S4',
+  steps: ['Release control appears', 'Nothing to do', 'Look at the control', 'Optional: sign-off history'],
+  rows: {
+    interaction: ['Creates or updates the release in dbUnity-1. A Control-134 control appears as <b>Awaiting Signoff</b>', 'Does nothing', 'Opens the release in dbUnity-1', 'Opens the LtC sign-off history'],
+    info: ['Control status in dbUnity-1', 'LtC picks the control up on a schedule, and as soon as it is created or updated. It looks at <b>all applications</b> on the release and their <b>latest LtC validation</b>', 'All Compliant: control is <b>Completed</b> with the passing evidence. Any not Compliant: still <b>Awaiting Signoff</b>, and LtC shows which applications block it and why', 'Closed controls with time, application ID and RMG reference'],
+    decision: ['None', 'None', 'If blocked: asks the ITAO of the blocking application to fix it (J2)', 'None'],
+    outcome: ['The control is open', 'No manual attestation needed', 'Closed with no manual step, or closes by itself once all applications are Compliant', 'Traceability']
+  },
+  paths: [
+    ['Release links several applications', 'db1', 'The control closes only when <b>all</b> are Compliant. One failing application keeps it open.'],
+    ['Several open controls, same application', 'qw', 'Each closes from the same LtC status. A control already Completed is left untouched.'],
+    ['dbUnity-1 or Waltz not reachable', 'err', 'The control stays open. Nothing is closed on partial information. LtC logs the problem and retries.'],
+    ['Evidence cannot be attached', 'err', 'The control stays open and the closure is retried. Never closed without evidence.'],
+    ['Waiting on an application that is Non-Compliant', 'fail', 'The Release Manager sees which application blocks and why, and asks its ITAO to fix it (J2).']
+  ],
+  note: '<b>Expectation:</b> the open Control-134 controls in dbUnity-1 are validated and closed automatically if all the applications associated with the release are Compliant as per the latest LtC validation.',
+  noteCls: 'ok'
+});
+
+/* ---------------- J4 ---------------- */
+journeySlide({
+  mount: 'slideJ4',
+  title: '8. J4 &ndash; Can This Change Be Deployed?',
+  sub: 'The Change asks LtC once. A Blocked answer stops the Change, with the reasons',
+  persona: 'Change Manager (also DPR)',
+  goal: 'A clear go / no-go for the application, with a reason',
+  moment: 'The Change reaches its deployment approval step',
+  stories: 'S15, S6',
+  steps: ['Change reaches deployment approval', 'Read the answer', 'Proceed or stop'],
+  rows: {
+    interaction: ['Asks LtC whether the application is blocked', 'Reads the answer', 'Continues the Change, or stops it'],
+    info: ['The Change for an application', '<b>Not Blocked</b>, or <b>Blocked</b> with the blocking controls and, for Control-134, the failed standards', 'Not Blocked: all blocking controls are Compliant. Blocked: reasons from LtC'],
+    decision: ['One question, no per-control checks', 'Proceed or stop', 'If blocked: asks the ITAO to fix the application (J2) and retries'],
+    outcome: ['One answer for all blocking controls', 'Informed decision', 'Deployment proceeds once the application is Compliant']
+  },
+  paths: [
+    ['Never checked, or status unknown', 'fail', 'Counts as <b>Blocked</b>, never as Compliant.'],
+    ['dbUnity-1 control not yet closed', 'db1', 'Still <b>Not Blocked</b> if the application is Compliant. The answer depends only on the LtC status.'],
+    ['Only Control-134 is in LtC today', 'err', 'The answer is based on Control-134 only. Other blocking controls are added as they move to LtC.']
+  ]
+});
+</script>
+</body>
+</html>
