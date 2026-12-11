@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Control RCTLDEF0001121 – dbAccess-Gate Onboarding: LtC User Journeys</title>
+<style>
+    :root { --db-blue: #0056b3; --db-dark: #1d2d3d; --bg: #f4f7f6; --card: #ffffff; --line: #e2e8f0; --green: #16a34a; --amber: #d97706; --red: #dc2626; --muted: #64748b; }
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background: var(--bg); color: #1e293b; }
+    .container { max-width: 1480px; margin: 0 auto; padding: 28px 20px 60px; }
+    .slide { background: var(--card); border-radius: 14px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); margin-bottom: 36px; overflow: hidden; border: 1px solid var(--line); }
+    .slide-header { background: linear-gradient(135deg, var(--db-blue), var(--db-dark)); color: #fff; padding: 22px 34px; }
+    .slide-header h2 { margin: 0; font-size: 1.55rem; font-weight: 600; }
+    .slide-header p { margin: 6px 0 0; opacity: 0.9; font-size: 0.98rem; }
+    .slide-body { padding: 30px 34px; }
+    .kicker { display: inline-block; background: #e0f2fe; color: #0369a1; font-weight: 700; font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .hero { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: stretch; }
+    .big-box { background: #f0f9ff; border-left: 5px solid var(--db-blue); padding: 18px 22px; border-radius: 8px; font-size: 1.02rem; line-height: 1.55; }
+    .big-box.warn { background: #fffbeb; border-left-color: var(--amber); }
+    .grid2, .grid3, .grid4 { display: grid; gap: 18px; margin-top: 16px; }
+    .grid2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+    .grid3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .grid4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .card { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 18px; line-height: 1.5; }
+    .card strong { color: var(--db-blue); display: block; margin-bottom: 6px; font-size: 1.02rem; }
+    .tag { display: inline-block; background: #eaf2ff; color: var(--db-blue); border-radius: 6px; padding: 3px 9px; font-size: 0.8rem; font-weight: 600; margin: 2px 4px 2px 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.93rem; }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #f1f5f9; color: var(--db-dark); font-weight: 600; }
+    tr:hover td { background: #f8fafc; }
+    ul { margin: 8px 0 0; padding-left: 20px; }
+    li { margin-bottom: 6px; line-height: 1.5; }
+    .stage-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; margin: 18px 0; }
+    .stage { flex: 1; min-width: 150px; border: 2px solid; border-radius: 10px; padding: 14px; font-size: 0.95rem; line-height: 1.45; }
+    .stage h4 { margin: 0 0 6px; font-size: 1rem; }
+    .arrow { align-self: center; font-size: 1.8rem; color: var(--db-blue); }
+    .pill { display: inline-block; border-radius: 999px; padding: 3px 10px; font-size: 0.8rem; font-weight: 700; }
+    .pill.green { background: #dcfce7; color: #166534; } .pill.amber { background: #fef3c7; color: #92400e; } .pill.red { background: #fee2e2; color: #991b1b; }
+    .title-slide { text-align: left; padding: 54px 40px; }
+    .title-slide h1 { font-size: 2.4rem; margin: 6px 0 8px; color: var(--db-dark); }
+    .title-slide .sub { font-size: 1.2rem; color: var(--muted); margin-bottom: 22px; }
+    .small { font-size: 0.85rem; color: var(--muted); }
+    .quote { font-style: italic; color: var(--db-dark); }
+    .sm-grid { display: grid; gap: 8px; align-items: stretch; margin-top: 12px; }
+    .sm-backbone { background: linear-gradient(180deg, #0056b3, #15437a); color: #fff; border-radius: 8px; padding: 10px 8px; font-size: 0.82rem; font-weight: 700; text-align: center; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
+    .sm-backbone span { font-size: 0.7rem; opacity: 0.85; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px; }
+    .sm-corner { display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.8rem; color: var(--db-blue); text-transform:uppercase; background:#eef4fb; border-radius:8px; padding:8px; text-align:center; }
+    .sm-lane { background: #eef4fb; border: 1px solid #cfe0ff; border-left: 4px solid var(--db-blue); border-radius: 8px; padding: 10px; font-size: 0.82rem; font-weight: 700; color: var(--db-dark); display: flex; flex-direction: column; justify-content: center; }
+    .sm-lane small { font-weight: 500; color: var(--muted); font-size: 0.74rem; margin-top: 4px; line-height: 1.3; }
+    .sm-card { background: #ffffff; border: 1px solid #d5e0ee; border-top: 3px solid var(--db-blue); border-radius: 8px; padding: 9px 10px; font-size: 0.82rem; line-height: 1.4; box-shadow: 0 2px 4px rgba(15,23,42,0.05); }
+    .sm-card.qw { border-top-color: #16a34a; background: #fafffc; }
+    .sm-card.db1 { border-top-color: #0284c7; background: #f7fcff; }
+    .sm-card.fail { border-top-color: #c62828; background: #fffafa; }
+    .sm-card.err { border-top-color: #d97706; background: #fffdf7; }
+    .sm-card .ctitle { font-weight: 700; color: var(--db-dark); margin-bottom: 4px; font-size: 0.86rem; }
+    .actorbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
+    .actorbar > div { background: #f7faff; border: 1px solid #d5e0ee; border-radius: 10px; padding: 8px 14px; font-size: 0.88rem; line-height: 1.4; flex: 1; min-width: 200px; }
+    .actorbar b { display: block; color: var(--db-blue); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .paths-title { margin: 18px 0 0; font-size: 0.8rem; font-weight: 800; color: var(--db-blue); text-transform: uppercase; letter-spacing: 0.04em; }
+    .journey-chip { display: inline-block; background: var(--db-blue); color: #fff; border-radius: 6px; padding: 2px 8px; font-size: 0.78rem; font-weight: 700; margin-right: 6px; }
+    .sm-grid.wb .sm-backbone { color: #1d2d3d; background: var(--wb); }
+    .copybar { display: flex; gap: 10px; align-items: center; margin: 0 0 12px; flex-wrap: wrap; }
+    .copybtn { border: 1px solid var(--db-blue); background: #fff; color: var(--db-blue); border-radius: 8px; padding: 6px 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .copybtn:hover { background: #eaf2ff; }
+    .copymsg { font-size: 0.8rem; color: var(--green); font-weight: 600; }
+    @media print { .copybar { display: none; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ================= TITLE ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>Control RCTLDEF0001121 &ndash; dbAccess-Gate Onboarding</h2>
+        <p>Onboarding to License to Change (LtC): user journeys</p>
+    </div>
+    <div class="slide-body title-slide">
+        <span class="kicker">LtC Control Modernisation</span>
+        <h1>Onboarded to dbAccess-Gate automatically via G298, with a verified 90-day manual fallback</h1>
+        <div class="sub">Persona &rarr; Goal &rarr; User interaction &rarr; Information presented &rarr; Decision / action &rarr; Outcome</div>
+        <span class="tag">Executive Summary</span><span class="tag">The Control</span><span class="tag">Today</span><span class="tag">What Users Expect</span><span class="tag">J1: Get Onboarded</span><span class="tag">J2: Manual Sign-off</span><span class="tag">J3: Rejected</span><span class="tag">J4: 90-Day Expiry</span><span class="tag">Status &amp; Roadmap</span>
+        <p class="small">Status: draft for stakeholder discussion &middot; December 2026</p>
+    </div>
+</div>
+
+<!-- ================= EXECUTIVE SUMMARY ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>Executive Summary &ndash; Business Overview</h2>
+        <p>What Control RCTLDEF0001121 is about, why it exists, and how LtC transforms the experience</p>
+    </div>
+    <div class="slide-body">
+        <div class="big-box" style="margin-top:0">
+            <strong>What this control is about:</strong> Control <b>RCTLDEF0001121 (dbAccess-Gate Onboarding &ndash; Access Request &amp; Provisioning)</b> verifies that an application instance has been onboarded to the CSO-approved central access request and approval tool (<b>dbAccess-Gate</b>) so that user access requests follow standardized approval workflows. In LtC, compliance is determined automatically from the application&rsquo;s <b>NAR ID membership in a G298 subgroup</b>.
+        </div>
+        <div class="grid3">
+            <div class="card">
+                <strong>Business Purpose &amp; Access Governance</strong>
+                <ul>
+                    <li>Ensures every in-scope business and infrastructure application provisions user access through a centrally governed request and approval workflow (dbAccess-Gate).</li>
+                    <li>Note: Activation of dbAccess-Gate onboarded applications runs on a 2-week cycle, which can create timing lag between request submission and NAR group sync.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <strong>Onboarding Licenses Only (Never Change Permits)</strong>
+                <ul>
+                    <li>Applies strictly to <b>Onboarding (On-premise)</b> and <b>Onboarding (Cloud)</b> licenses for eligible application profiles.</li>
+                    <li>Explicitly <b>excluded from operational Change Permits</b> (On-prem or Cloud) and <b>GCP Rehost</b>.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <strong>Controlled Manual Fallback &amp; 90-Day Shelf Life</strong>
+                <ul>
+                    <li>Because dbAccess-Gate activation and NAR group sync can lag, ITAOs can submit a manual fallback sign-off (e.g., onboarding ticket ID).</li>
+                    <li>The Control Owner must verify it before the control turns Compliant, and manual evidence expires after <b>90 days</b> so teams transition to automated G298 compliance.</li>
+                </ul>
+            </div>
+        </div>
+        <table>
+            <thead>
+                <tr><th style="width:28%">Persona</th><th>What they gain from Control 1121 in LtC</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><b>ITAO / Delegate / Application Team</b></td><td>&ldquo;My onboarding license is cleared automatically once my application is in a G298 subgroup, and I am not unfairly blocked by the 2-week activation or NAR sync lag thanks to a verified manual fallback.&rdquo;</td></tr>
+                <tr><td><b>Control Owner (Nilesh Sarvaiya, Peter Kalmar)</b></td><td>&ldquo;I only need to verify manual fallback sign-offs, and the mandatory 90-day shelf life ensures teams complete full automated G298 onboarding.&rdquo;</td></tr>
+                <tr><td><b>LtC Product Owner</b></td><td>&ldquo;The control is assigned only to Onboarding licenses (never Change Permits or GCP Rehost), with owners and guidance visible on every instance.&rdquo;</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ================= 1. CONTROL ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>1. The Control and What &ldquo;Compliant&rdquo; Means</h2>
+        <p>Has the application instance been onboarded to the CSO Approved Request and Approval Tool (dbAccess-Gate)?</p>
+    </div>
+    <div class="slide-body">
+        <div class="hero">
+            <table style="margin-top:0">
+                <tbody>
+                    <tr><td>Control ID</td><td>RCTLDEF0001121 <span class="small">(dbGRC / IRM reference to be confirmed &ndash; Open Point 1)</span></td></tr>
+                    <tr><td>Control Name</td><td>dbAccess-Gate Onboarding (Access Request &amp; Provisioning)</td></tr>
+                    <tr><td>Owners</td><td>Nilesh Sarvaiya, Peter Kalmar (Access Governance)</td></tr>
+                    <tr><td>Licenses in scope</td><td><b>Onboarding (On-premise)</b> and <b>Onboarding (Cloud)</b></td></tr>
+                    <tr><td>Licenses excluded</td><td><b>Change Permits</b> (On-prem or Cloud) and <b>GCP Rehost</b></td></tr>
+                    <tr><td>Source data</td><td>Application instance CMDB / NAR data: <b>G298</b> subgroup membership</td></tr>
+                    <tr><td>Automation</td><td>Daily automated evaluation; manual sign-off allowed as a verified fallback</td></tr>
+                    <tr><td>Shelf life</td><td><b>90 days</b> for manual evidence (reverts to Non-Compliant on expiry)</td></tr>
+                </tbody>
+            </table>
+            <div>
+                <div class="big-box">
+                    The control status is <strong>Compliant</strong> or <strong>Non-Compliant</strong>. <em>Pending Sign-off</em>, <em>Pending Verification</em>, and <em>Pending Remediation</em> are sub-status annotations explaining a Non-Compliant control. <em>Exception</em> and <em>Not applicable</em> count as Compliant.
+                </div>
+                <div class="card" style="margin-top:16px">
+                    <strong>Automated pass rule</strong>
+                    <ul>
+                        <li><b>NAR ID in any G298 subgroup:</b> <span class="pill green">Compliant</span> with automated evidence recorded.</li>
+                        <li><b>NAR ID not in any G298 subgroup:</b> <span class="pill red">Non-Compliant</span> (Pending Sign-off); prevents onboarding license completion until G298 syncs or manual fallback is verified.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <table>
+            <thead><tr><th>Application Profile</th><th>Onboarding License (On-prem or Cloud)</th><th>Change Permit (On-prem / Cloud) or GCP Rehost</th></tr></thead>
+            <tbody>
+                <tr><td>External TPMA, CustomisedVendorProduct, InHouseDeveloped, COTS, PowerPlatform, Internal TPMA, Infrastructure, Robotics</td><td><span class="pill green">In scope</span> (Assigned as Non-Compliant: Pending Sign-off)</td><td><span class="pill amber">Out of scope</span> (Suppressed / Not assigned)</td></tr>
+                <tr><td>Any other profile</td><td><span class="pill amber">Out of scope</span> (Not assigned)</td><td><span class="pill amber">Out of scope</span> (Not assigned)</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ================= 2. TODAY ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>2. Today&rsquo;s Experience and Why It Changes</h2>
+        <p>Moving from manual confirmation and activation lag to daily G298 checks with a time-boxed fallback</p>
+    </div>
+    <div class="slide-body">
+        <div class="grid3" style="margin-top:0">
+            <div class="card"><strong>ITAO / Application Team</strong>Onboarding depends on someone confirming dbAccess-Gate group assignment, and the 2-week activation / NAR sync cadence can block onboarding unfairly.</div>
+            <div class="card"><strong>Control Owner</strong>Manual workarounds have no automatic time limit and no structured verification queue or audit trail.</div>
+            <div class="card"><strong>Release / Change Teams</strong>Uncertainty over whether the control applies to operational changes vs. initial application onboarding.</div>
+        </div>
+        <div class="big-box" style="margin-top:16px">
+            <strong>With LtC:</strong> scoped strictly to Onboarding licenses, checked daily against <b>G298</b> with automatic closure on pass, backed by a Control Owner-verified manual fallback that automatically expires after <b>90 days</b>.
+        </div>
+    </div>
+</div>
+
+<!-- ================= 3. EXPECTATIONS ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>3. What Each User Expects from LtC</h2>
+        <p>Three personas, plus clear design rules</p>
+    </div>
+    <div class="slide-body">
+        <div class="grid3" style="margin-top:0">
+            <div class="card" style="border-top:4px solid #0056b3"><strong>ITAO / Delegate / App Team</strong><span class="quote">&ldquo;My onboarding license is not blocked once I am in a G298 subgroup, and I have a verified fallback if automation is late.&rdquo;</span></div>
+            <div class="card" style="border-top:4px solid #16a34a"><strong>Control Owner</strong><span class="quote">&ldquo;I verify manual sign-offs only, and every manual approval has a hard 90-day shelf life.&rdquo;</span></div>
+            <div class="card" style="border-top:4px solid #7c3aed"><strong>LtC Product Owner</strong><span class="quote">&ldquo;The control is assigned only to Onboarding licenses for eligible profiles, with owners and documentation shown.&rdquo;</span></div>
+        </div>
+        <div class="grid2">
+            <div class="card"><strong>Design rules</strong><ul><li><b>Automatic first:</b> a G298 pass makes the control Compliant with automated evidence and no user action.</li><li><b>Fail stays open:</b> no G298 membership keeps the control Non-Compliant (Pending Sign-off) and blocks onboarding license completion.</li><li><b>Onboarding only:</b> Change Permits and GCP Rehost never receive this control.</li></ul></div>
+            <div class="card"><strong>More design rules</strong><ul><li><b>Manual is a verified fallback:</b> never auto-approved; always routed to the Control Owner (<code>requiresManualVerification = true</code>).</li><li><b>Manual evidence expires after 90 days:</b> reverts to Non-Compliant (Pending Sign-off) on day 91 so teams must complete G298 onboarding.</li><li><b>Two statuses only:</b> Compliant or Non-Compliant, with sub-statuses explaining why.</li></ul></div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= 4. JOURNEYS ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>4. The User Journeys</h2>
+        <p>Four human-led journeys, supported by automated background triggers</p>
+    </div>
+    <div class="slide-body">
+        <table style="margin-top:0">
+            <thead><tr><th>Journey</th><th>Persona</th><th>Goal</th><th>Stories</th></tr></thead>
+            <tbody>
+                <tr><td><span class="journey-chip">J1</span>Get my application onboarded</td><td>ITAO / Delegate</td><td>Onboarding license not blocked; control closed automatically via G298</td><td>S1, S2, S5</td></tr>
+                <tr><td><span class="journey-chip">J2</span>Automation is late, so I sign off manually</td><td>ITAO, Control Owner</td><td>Not blocked unfairly by dbAccess-Gate activation or NAR sync lag</td><td>S3, S5</td></tr>
+                <tr><td><span class="journey-chip">J3</span>My manual sign-off was rejected</td><td>ITAO, Control Owner</td><td>Understand why the evidence was rejected and remediate it</td><td>S3</td></tr>
+                <tr><td><span class="journey-chip">J4</span>My manual evidence has expired</td><td>ITAO, Control Owner</td><td>Return to compliance via G298 when the 90-day fallback expires</td><td>S4</td></tr>
+            </tbody>
+        </table>
+        <div class="card" style="margin-top:16px">
+            <strong>Supporting triggers (background, not user journeys)</strong>
+            <table style="margin-top:6px">
+                <thead><tr><th>Trigger</th><th>Serves</th><th>What it does</th></tr></thead>
+                <tbody>
+                    <tr><td>Scope evaluation</td><td>J1</td><td>Assigns the control by profile and Onboarding license; suppresses it for Change Permits and GCP Rehost</td></tr>
+                    <tr><td>Daily G298 evaluation</td><td>J1</td><td>Checks NAR ID against G298 subgroups, writes automated evidence, and marks the control Compliant</td></tr>
+                    <tr><td>Daily expiry job</td><td>J4</td><td>Reverts the control to Non-Compliant (Pending Sign-off) when manual evidence passes 90 days</td></tr>
+                    <tr><td>Audit logger</td><td>All</td><td>Records all submissions, approvals, rejections, automated checks, and expiries</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="slideJ1"></div>
+<div id="slideJ2"></div>
+<div id="slideJ3"></div>
+<div id="slideJ4"></div>
+
+<!-- ================= 9. STATUS MODEL ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>9. Status Model and Manual Evidence Lifecycle</h2>
+        <p>Two statuses only, with sub-status annotations explaining where the control sits</p>
+    </div>
+    <div class="slide-body">
+        <div class="stage-row">
+            <div class="stage" style="border-color:#dc2626;background:#fef2f2"><h4>Non-Compliant: Pending Sign-off</h4>Not in G298 yet, or reverted after 90-day manual evidence expiry.</div>
+            <div class="arrow">&rarr;</div>
+            <div class="stage" style="border-color:#d97706;background:#fffbeb"><h4>Non-Compliant: Pending Verification</h4>ITAO submitted manual fallback evidence (e.g., ticket ID). Control Owner to review.</div>
+            <div class="arrow">&rarr;</div>
+            <div class="stage" style="border-color:#16a34a;background:#f0fdf4"><h4>Compliant</h4>NAR ID found in G298 (automated), or manual evidence approved and within 90 days.</div>
+        </div>
+        <div class="grid3">
+            <div class="card"><strong>If Rejected: Pending Remediation</strong>If the Control Owner rejects the manual submission, the control stays <b>Non-Compliant</b> with annotation <em>Pending Remediation</em> so the ITAO knows to fix and resubmit or complete G298 onboarding.</div>
+            <div class="card"><strong>Exception / Not applicable</strong>Counted as <b>Compliant</b>. Any <em>Pending</em> prefix always means <b>Non-Compliant</b>.</div>
+            <div class="card"><strong>90-Day Expiry Enforcement</strong>Manual approval stamps <code>ExpiryDate = T+90 days</code>. On day 91, the daily job invalidates the manual evidence and reverts the control to <b>Non-Compliant (Pending Sign-off)</b>.</div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= 10. ROADMAP ================= -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>10. Roadmap, Jira Structure and Open Points</h2>
+        <p>Epic &rarr; Feature &rarr; Stories, organised by user journey</p>
+    </div>
+    <div class="slide-body">
+        <div class="card" style="margin-bottom:16px">
+            <strong>Implementation Roadmap</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px">
+                <span class="tag">Phase 1: Scope, metadata &amp; daily G298 automated closure (S1, S2, S5)</span>
+                <span class="tag">Phase 2: Manual verification fallback, rejection &amp; 90-day expiry (S3, S4)</span>
+            </div>
+        </div>
+        <div class="grid3" style="margin-top:0">
+            <div class="card" style="border-top:4px solid #16a34a"><strong>Feature A &ndash; Scope &amp; metadata</strong>S1 Onboarding license &amp; profile scoping, S5 owner &amp; documentation metadata</div>
+            <div class="card" style="border-top:4px solid #0284c7"><strong>Feature B &ndash; Automated G298 evaluation</strong>S2 daily NAR ID check against G298 subgroups &amp; automated evidence</div>
+            <div class="card" style="border-top:4px solid #7c3aed"><strong>Feature C &ndash; Manual fallback &amp; expiry</strong>S3 manual sign-off &amp; Control Owner verification, S4 90-day shelf life &amp; reversion</div>
+        </div>
+        <div class="big-box warn" style="margin-top:16px">
+            <strong>Open points to confirm:</strong> (1) Confirm control-specific dbGRC / IRM reference; (2) Confirm final Confluence documentation URL (<code>https://confluence.intranet.db.com/x/p5WhIw</code> from scope catalog vs placeholder); (3) Confirm named Owner Delegate; (4) Confirm whether automation passing while a manual submission is <em>Pending Verification</em> automatically supersedes the manual review task; (5) Confirm whether pre-expiry warning notifications are required before day 90.
+        </div>
+    </div>
+</div>
+
+</div>
+
+<script>
+const cell = (t, cls) => `<div class="sm-card ${cls || ''}">${t}</div>`;
+const lane = (t, small) => `<div class="sm-lane">${t}<small>${small}</small></div>`;
+const WB = ['#fdc97b', '#ee95c5', '#c8e49a', '#9ec9f0', '#b7d9f5'];
+const bb = (n, t) => `<div class="sm-backbone" style="--wb:${WB[(n - 1) % WB.length]}"><span>Step ${n}</span>${t}</div>`;
+const strip = h => { const d = document.createElement('div'); d.innerHTML = h; return (d.textContent || '').replace(/\s+/g, ' ').trim(); };
+const ROWS = [['User interaction', 'What the person does', 'interaction', ''], ['Information presented', 'What they see', 'info', 'db1'], ['Decision / action', 'What they decide', 'decision', 'qw'], ['Outcome', 'What they get', 'outcome', 'qw']];
+const CFG = {};
+
+function copyJourney(id, mode) {
+  const c = CFG[id];
+  const head = [strip(c.title), ...c.steps.map((s, i) => 'Step ' + (i + 1) + ': ' + strip(s))];
+  const rows = ROWS.map(r => [r[0], ...c.rows[r[2]].map(strip)]);
+  let text, html = null;
+  if (mode === 'list') {
+    text = `${strip(c.title)}\nPersona: ${strip(c.persona)}\nGoal: ${strip(c.goal)}\nMoment: ${strip(c.moment)}\n\n` +
+      c.steps.map((s, i) => `Step ${i + 1}: ${strip(s)}\n` + ROWS.map(r => `  ${r[0]}: ${strip(c.rows[r[2]][i])}`).join('\n')).join('\n\n') +
+      '\n\nOther paths:\n' + c.paths.map(p => `- ${strip(p[0])}: ${strip(p[2])}`).join('\n');
+  } else {
+    text = [head, ...rows].map(r => r.join('\t')).join('\n');
+    html = '<table border="1" cellpadding="4" style="border-collapse:collapse">' + [head, ...rows].map((r, i) => '<tr>' + r.map(x => i === 0 ? `<th>${x}</th>` : `<td>${x}</td>`).join('') + '</tr>').join('') + '</table>';
+  }
+  const done = () => { const m = document.getElementById('msg_' + id); m.textContent = 'Copied. Paste into Whiteboard, Excel or Word.'; setTimeout(() => m.textContent = '', 3500); };
+  const fallback = () => { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); };
+  if (navigator.clipboard && window.ClipboardItem && html) {
+    navigator.clipboard.write([new ClipboardItem({ 'text/plain': new Blob([text], { type: 'text/plain' }), 'text/html': new Blob([html], { type: 'text/html' }) })]).then(done, fallback);
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else { fallback(); }
+}
+
+function journeySlide(c) {
+  CFG[c.mount] = c;
+  const n = c.steps.length;
+  let h = `<div class="slide"><div class="slide-header"><h2>${c.title}</h2><p>${c.sub}</p></div><div class="slide-body">`;
+  h += `<div class="actorbar"><div><b>Persona</b>${c.persona}</div><div><b>Goal</b>${c.goal}</div><div><b>Moment</b>${c.moment}</div><div><b>Stories</b>${c.stories}</div></div>`;
+  h += `<div class="sm-grid wb" style="grid-template-columns:150px repeat(${n},1fr)"><div class="sm-corner">Steps &rarr;<br/>Rows &darr;</div>` + c.steps.map((t, i) => bb(i + 1, t)).join('');
+  ROWS.forEach(r => { h += lane(r[0], r[1]) + c.rows[r[2]].map(t => cell(t, r[3])).join(''); });
+  h += '</div>';
+  h += '<div class="paths-title">Other paths</div><div class="grid3" style="margin-top:8px">' + c.paths.map(p => `<div class="sm-card ${p[1]}"><div class="ctitle">${p[0]}</div>${p[2]}</div>`).join('') + '</div>';
+  if (c.note) h += `<div class="big-box ${c.noteCls || ''}" style="margin-top:14px">${c.note}</div>`;
+  h += `<div class="copybar" style="margin:40px 0 0;padding-top:14px;border-top:1px dashed var(--line)"><button class="copybtn" onclick="copyJourney('${c.mount}','table')">Copy table (for Whiteboard / Excel)</button><button class="copybtn" onclick="copyJourney('${c.mount}','list')">Copy as text list</button><span class="copymsg" id="msg_${c.mount}"></span></div>`;
+  h += '</div></div>';
+  document.getElementById(c.mount).innerHTML = h;
+}
+
+journeySlide({
+  mount: 'slideJ1',
+  title: '5. J1 &ndash; Get My Application Onboarded',
+  sub: 'Control 1121 turns Compliant automatically once the application NAR ID is in a G298 subgroup',
+  persona: 'ITAO / Delegate',
+  goal: 'Onboarding license not blocked; control closed automatically',
+  moment: 'Application starts an On-premise or Cloud onboarding license process',
+  stories: 'S1, S2, S5',
+  steps: ['Start onboarding license', 'Open the control', 'Daily G298 check'],
+  rows: {
+    interaction: ['Starts the On-prem or Cloud onboarding license process', 'Opens Control 1121 in LtC', 'Waits for the daily check, or gets the application added to a G298 subgroup'],
+    info: ['Control 1121 appears (if profile is in scope) as <b>Non-Compliant</b> (Pending Sign-off), with owners (Nilesh Sarvaiya, Peter Kalmar) and documentation link', 'Current status, G298 check result, and last evaluation timestamp', 'Result after the next daily G298 evaluation'],
+    decision: ['None', 'Checks whether the application is already in a G298 subgroup', 'None'],
+    outcome: ['Control assigned for onboarding', 'Knows whether G298 membership is present', 'Pass: automated evidence recorded, control becomes <b>Compliant</b>']
+  },
+  paths: [
+    ['Not in any G298 subgroup', 'fail', 'Stays <b>Non-Compliant</b> (Pending Sign-off) and blocks onboarding license completion. Proceed to J2 if automation/sync is lagging.'],
+    ['Change Permit or GCP Rehost', 'qw', 'Control is <b>not assigned</b> (suppressed) &mdash; applies to Onboarding licenses only.'],
+    ['Profile not in scope', 'err', 'Control is not assigned.']
+  ]
+});
+
+journeySlide({
+  mount: 'slideJ2',
+  title: '6. J2 &ndash; Automation Is Late, So I Sign Off Manually',
+  sub: 'Manual fallback is permitted when G298 sync lags, but always requires Control Owner verification',
+  persona: 'ITAO / Delegate / App Team, then Control Owner',
+  goal: 'Not blocked unfairly by dbAccess-Gate activation or NAR sync lag',
+  moment: 'dbAccess-Gate onboarding is requested/in progress, but NAR ID is not yet in G298',
+  stories: 'S3, S5',
+  steps: ['Open control', 'Submit manual sign-off', 'Control Owner reviews'],
+  rows: {
+    interaction: ['Opens the Non-Compliant (Pending Sign-off) control', 'Submits manual fallback evidence (e.g., ticket ID proving dbAccess-Gate request)', 'Control Owner opens the verification task and reviews evidence'],
+    info: ['Fallback guidance, Control Owners, and documentation URL', 'Confirmation of submission and routing to Control Owner', 'Submitted evidence, history, and application context'],
+    decision: ['Chooses manual sign-off fallback', 'Submits for verification', 'Approves or rejects the submission'],
+    outcome: ['Manual sign-off form opens', 'Status remains <b>Non-Compliant</b>, annotated <b>Pending Verification</b>; task assigned to Control Owner', 'Approved: <b>Compliant</b> with 90-day expiry stamped (Rejected: see J3)']
+  },
+  paths: [
+    ['Never auto-approved', 'fail', '<code>workflow.requiresManualVerification = true</code> ensures manual sign-offs cannot become Compliant without Control Owner approval.'],
+    ['Automation passes before review', 'db1', 'Control becomes <b>Compliant</b> from the automated G298 result (Open Point 5).'],
+    ['Audit trail', 'qw', 'Submission timestamp, submitter, and Control Owner decision are logged.']
+  ]
+});
+
+journeySlide({
+  mount: 'slideJ3',
+  title: '7. J3 &ndash; My Manual Sign-off Was Rejected',
+  sub: 'Rejected evidence routes to Pending Remediation so the ITAO knows to fix the gap',
+  persona: 'Control Owner, then ITAO',
+  goal: 'Understand why the manual submission was rejected and resolve it',
+  moment: 'The Control Owner rejects the submitted manual evidence',
+  stories: 'S3',
+  steps: ['Control Owner rejects', 'ITAO reviews rejection & remediates'],
+  rows: {
+    interaction: ['Control Owner clicks Reject on the verification task', 'ITAO opens the control and reads the rejection status and guidance'],
+    info: ['Rejection decision and any reviewer comments', 'Status <b>Non-Compliant</b> (Pending Remediation), reason, and owner contacts'],
+    decision: ['Rejects insufficient or invalid evidence', 'Completes G298 onboarding or submits corrected evidence'],
+    outcome: ['Control annotated <b>Non-Compliant (Pending Remediation)</b>', 'Re-submitted for verification (J2) or passes automatically via G298 (J1)']
+  },
+  paths: [
+    ['G298 sync completes', 'qw', 'Next daily check marks the control <b>Compliant</b> with automated evidence.'],
+    ['Resubmits valid evidence', 'db1', 'Routes back to <b>Non-Compliant (Pending Verification)</b> for Control Owner review.'],
+    ['No action taken', 'fail', 'Stays <b>Non-Compliant (Pending Remediation)</b> and continues to block onboarding license completion.']
+  ]
+});
+
+journeySlide({
+  mount: 'slideJ4',
+  title: '8. J4 &ndash; My Manual Evidence Has Expired (90-Day Shelf Life)',
+  sub: 'Manual approvals expire after 90 days so applications must achieve automated G298 compliance',
+  persona: 'Control Owner (policy), ITAO (action)',
+  goal: 'Ensure long-term compliance comes from automated G298 membership rather than permanent manual sign-offs',
+  moment: '90 days after manual evidence approval',
+  stories: 'S4',
+  steps: ['Manual evidence approved (Day 0)', 'Shelf life expires (Day 91)'],
+  rows: {
+    interaction: ['Control Owner approves manual evidence', 'Daily expiry job runs on Day 91; ITAO sees the control revert'],
+    info: ['Control is <b>Compliant</b> with <code>ExpiryDate = T+90 days</code> displayed', 'Control is <b>Non-Compliant (Pending Sign-off)</b>'],
+    decision: ['None (valid for 90 days)', 'Ensures application NAR ID is in a G298 subgroup (or submits fresh evidence if still in exception)'],
+    outcome: ['<b>Compliant</b> for 90 days', 'Reverts to <b>Non-Compliant (Pending Sign-off)</b> until G298 check passes']
+  },
+  paths: [
+    ['Day 89 (within shelf life)', 'qw', 'Still <b>Compliant</b>; manual evidence remains valid.'],
+    ['Joined G298 before Day 90', 'qw', 'Daily G298 check records automated evidence so the application remains <b>Compliant</b>.'],
+    ['Audit preservation', 'db1', 'Expired manual evidence and prior approval history remain in the audit trail.']
+  ]
+});
+</script>
+</body>
+</html>
