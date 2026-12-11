@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Control RCTLDEF0001119 - PAM Privileged Access Management: User Journeys (v2)</title>
+<style>
+    :root {
+        --db-blue: #0056b3;
+        --db-dark: #1d2d3d;
+        --bg: #f4f7fb;
+        --panel: #ffffff;
+        --muted: #57657a;
+        --line: #dfe5ee;
+        --green: #2e7d32;
+        --amber: #b7791f;
+        --red: #c62828;
+        --shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: var(--db-dark); background: var(--bg); }
+    .container { max-width: 1240px; margin: 0 auto; padding: 32px 20px 60px; }
+    .slide { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); margin-bottom: 32px; overflow: hidden; }
+    .slide-header { background: linear-gradient(90deg, var(--db-blue), #1d6fc7); color: #fff; padding: 22px 28px; }
+    .slide-header h2 { margin: 0; font-size: 1.9rem; font-weight: 700; }
+    .slide-header p { margin: 8px 0 0; opacity: 0.92; font-size: 1rem; }
+    .slide-body { padding: 26px 28px 28px; }
+    .kicker { display: inline-block; background: #eaf2ff; border: 1px solid #cfe0ff; color: var(--db-blue); border-radius: 999px; padding: 6px 12px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 12px; }
+    .big-box { background: #f7faff; border-left: 5px solid var(--db-blue); border-radius: 8px; padding: 16px 20px; line-height: 1.6; font-size: 1.02rem; }
+    .big-box.warn { background: #fffaf0; border-left-color: #d97706; }
+    .big-box.ok { background: #f0fdf4; border-left-color: #16a34a; }
+    .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: start; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+    .card { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 16px; line-height: 1.5; font-size: 0.97rem; }
+    .card strong { display: block; margin-bottom: 6px; color: var(--db-blue); }
+    .card ul { margin: 6px 0 0; padding-left: 18px; }
+    .tag { display: inline-block; background: #edf6ff; color: var(--db-blue); border: 1px solid #d5e8ff; border-radius: 999px; padding: 5px 10px; font-size: 0.78rem; font-weight: 700; margin: 0 8px 8px 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.95rem; }
+    th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #eef4fb; color: var(--db-blue); }
+    td:first-child { font-weight: 600; background: #fafcff; }
+    .stage-row { display: flex; align-items: stretch; gap: 10px; margin-top: 14px; }
+    .stage { flex: 1; border: 2px solid; border-radius: 10px; padding: 14px; font-size: 0.95rem; line-height: 1.45; }
+    .stage h4 { margin: 0 0 6px; font-size: 1rem; }
+    .arrow { align-self: center; font-size: 1.8rem; color: var(--db-blue); }
+    .pill { display: inline-block; border-radius: 999px; padding: 3px 10px; font-size: 0.8rem; font-weight: 700; }
+    .pill.green { background: #dcfce7; color: #166534; } .pill.amber { background: #fef3c7; color: #92400e; } .pill.red { background: #fee2e2; color: #991b1b; }
+    .title-slide { text-align: left; padding: 54px 40px; }
+    .title-slide h1 { font-size: 2.4rem; margin: 6px 0 8px; color: var(--db-dark); }
+    .title-slide .sub { font-size: 1.2rem; color: var(--muted); margin-bottom: 22px; }
+    .small { font-size: 0.85rem; color: var(--muted); }
+    .quote { font-style: italic; color: var(--db-dark); }
+    .sm-grid { display: grid; gap: 8px; align-items: stretch; margin-top: 12px; }
+    .sm-backbone { background: linear-gradient(180deg, #0056b3, #15437a); color: #fff; border-radius: 8px; padding: 10px 8px; font-size: 0.82rem; font-weight: 700; text-align: center; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
+    .sm-backbone span { font-size: 0.7rem; opacity: 0.85; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px; }
+    .sm-corner { display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.8rem; color: var(--db-blue); text-transform:uppercase; background:#eef4fb; border-radius:8px; padding:8px; text-align:center; }
+    .sm-lane { background: #eef4fb; border: 1px solid #cfe0ff; border-left: 4px solid var(--db-blue); border-radius: 8px; padding: 10px; font-size: 0.82rem; font-weight: 700; color: var(--db-dark); display: flex; flex-direction: column; justify-content: center; }
+    .sm-lane small { font-weight: 500; color: var(--muted); font-size: 0.74rem; margin-top: 4px; line-height: 1.3; }
+    .sm-card { background: #ffffff; border: 1px solid #d5e0ee; border-top: 3px solid var(--db-blue); border-radius: 8px; padding: 9px 10px; font-size: 0.82rem; line-height: 1.4; box-shadow: 0 2px 4px rgba(15,23,42,0.05); }
+    .sm-card.qw { border-top-color: #16a34a; background: #fafffc; }
+    .sm-card.db1 { border-top-color: #0284c7; background: #f7fcff; }
+    .sm-card.fail { border-top-color: #c62828; background: #fffafa; }
+    .sm-card.err { border-top-color: #d97706; background: #fffdf7; }
+    .sm-card .ctitle { font-weight: 700; color: var(--db-dark); margin-bottom: 4px; font-size: 0.86rem; }
+    .actorbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
+    .actorbar > div { background: #f7faff; border: 1px solid #d5e0ee; border-radius: 10px; padding: 8px 14px; font-size: 0.88rem; line-height: 1.4; flex: 1; min-width: 200px; }
+    .actorbar b { display: block; color: var(--db-blue); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .paths-title { margin: 18px 0 0; font-size: 0.8rem; font-weight: 800; color: var(--db-blue); text-transform: uppercase; letter-spacing: 0.04em; }
+    .journey-chip { display: inline-block; background: var(--db-blue); color: #fff; border-radius: 6px; padding: 2px 8px; font-size: 0.78rem; font-weight: 700; margin-right: 6px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- TITLE -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>Control RCTLDEF0001119 &ndash; PAM Privileged Access Management</h2>
+        <p>Onboarding to License to Change (LtC): user journeys (v2)</p>
+    </div>
+    <div class="slide-body title-slide">
+        <span class="kicker">LtC Control Modernisation</span>
+        <h1>Prepare early, verify at T-5, close with a full audit trail</h1>
+        <div class="sub">Persona &rarr; Goal &rarr; User interaction &rarr; Information presented &rarr; Decision / action &rarr; Outcome</div>
+        <span class="tag">Executive Summary</span><span class="tag">The Control</span><span class="tag">Today</span><span class="tag">What Users Expect</span><span class="tag">J1: What PAM Needs</span><span class="tag">J2: Submit &amp; Close</span><span class="tag">J3: Rejected / Expired</span><span class="tag">J4: Go-Live Slips</span><span class="tag">Roadmap</span>
+        <p class="small">Status: draft for stakeholder discussion &middot; November 2026</p>
+    </div>
+</div>
+
+<!-- EXECUTIVE SUMMARY -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>Executive Summary &ndash; Business Overview</h2>
+        <p>What Control RCTLDEF0001119 is about, why it exists, and how LtC transforms the experience</p>
+    </div>
+    <div class="slide-body">
+        <div class="big-box" style="margin-top:0">
+            <strong>What this control is about:</strong> Control <b>RCTLDEF0001119 (PAM &ndash; Privileged Access Management)</b> ensures that all servers and databases hosting an application have their privileged (admin / root / emergency) accounts onboarded to a bank-approved brokering and vaulting solution (such as <b>CyberArk</b>), or hold a valid, verified exemption. It protects the bank against unauthorized privileged access on both On-Premise and Cloud infrastructure.
+        </div>
+        <div class="grid3">
+            <div class="card">
+                <strong>Business Purpose &amp; Security Intent</strong>
+                <ul>
+                    <li>Eliminates unmanaged administrative credentials across servers and databases.</li>
+                    <li>Enforces credential vaulting, session brokering, and auditability via CyberArk before an application handles production workloads.</li>
+                    <li>Distinguishes hosting models that require PAM evidence from those that are inherently exempt (e.g., SaaS / PaaS with no host-level privileged accounts).</li>
+                </ul>
+            </div>
+            <div class="card">
+                <strong>The &ldquo;Prepare Early, Verify at T-5&rdquo; Model</strong>
+                <ul>
+                    <li><b>Prepare Early:</b> Application teams open the guided PAM questionnaire early in onboarding with NAR/server context pre-filled.</li>
+                    <li><b>Verify at T-5 Weeks:</b> Evidence is ready 5 weeks before Planned Go-Live (<b>T-5</b>), when <b>KIG Operations</b> and then the <b>Control Owner</b> perform formal verification.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <strong>Freshness &amp; Go-Live Slip Protection</strong>
+                <ul>
+                    <li>Accepted PAM evidence carries a configurable <b>50-day shelf life</b>.</li>
+                    <li>If Planned Go-Live slips and the evidence becomes stale before deployment, LtC automatically re-opens the control for re-verification so stale evidence never passes silently.</li>
+                </ul>
+            </div>
+        </div>
+        <table>
+            <thead>
+                <tr><th style="width:28%">Persona</th><th>What they gain from Control 1119 in LtC</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><b>ITAO / Delegate</b></td><td>&ldquo;I open the PAM form early, see my application context pre-filled, learn immediately whether evidence is needed or if my hosting setup is auto-compliant, and know exactly what to fix if rejected.&rdquo;</td></tr>
+                <tr><td><b>KIG Operations (1st Verifier)</b></td><td>&ldquo;I am asked to verify only from T-5 weeks onwards, only when verification is genuinely required, with all server details and evidence in one place.&rdquo;</td></tr>
+                <tr><td><b>Control Owner / Delegate</b></td><td>&ldquo;I give the final sign-off with the complete KIG review history visible, and govern how long accepted evidence stays valid (50-day shelf life).&rdquo;</td></tr>
+                <tr><td><b>Application Team (Go-Live View)</b></td><td>&ldquo;I see clearly which stage PAM is in (ITAO &rarr; KIG Ops &rarr; Control Owner) and receive timely reminders without e-mail or spreadsheet chasing.&rdquo;</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- 1 CONTROL -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>1. The Control and When It Applies</h2>
+        <p>Have all servers and databases hosting the application been on-boarded to an approved brokering solution (e.g. CyberArk)?</p>
+    </div>
+    <div class="slide-body">
+        <div class="hero">
+            <table style="margin-top:0">
+                <tbody>
+                    <tr><td>Control ID</td><td>RCTLDEF0001119 (dbGRC / IRM: IRC-CD-1001596 <span class="small">&ndash; interim reference, currently mapped to multiple controls</span>)</td></tr>
+                    <tr><td>Control Name</td><td>PAM Privileged Access Management</td></tr>
+                    <tr><td>Level</td><td>Application</td></tr>
+                    <tr><td>Licenses</td><td>Onboarding (On-premise), Onboarding (Cloud)</td></tr>
+                    <tr><td>Owners</td><td>Priyanka Mendhe, Peter Kalmar</td></tr>
+                    <tr><td>Occurrence</td><td>New and Normal</td></tr>
+                    <tr><td>Shelf life</td><td>50 days (set by the Control Owner)</td></tr>
+                    <tr><td>Workflow</td><td>3 stages: ITAO Sign-Off &rarr; KIG Ops &rarr; Control Owner</td></tr>
+                </tbody>
+            </table>
+            <div>
+                <div class="big-box">
+                    The application team <strong>prepares early</strong> and has the control <strong>ready for closure 5 weeks before planned Go Live (T-5)</strong>. KIG Operations verifies only from T-5.
+                </div>
+                <div class="card" style="margin-top:16px">
+                    <strong>In scope</strong>
+                    <ul>
+                        <li>All domains except External TPMA and Power Platform</li>
+                        <li><b>DEV:</b> always in scope</li>
+                        <li><b>PRD:</b> in G358-3 or G358-4, and not in G358-5 or G358-6</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 2 TODAY -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>2. Today&rsquo;s Experience and What Changes</h2>
+        <p>PAM proof is gathered late and by hand</p>
+    </div>
+    <div class="slide-body">
+        <div class="grid3" style="margin-top:0">
+            <div class="card"><strong>ITAO</strong>Does not know up front whether their hosting set-up needs evidence, or what kind. Evidence is collected by e-mail and spreadsheets.</div>
+            <div class="card"><strong>KIG Operations / Control Owner</strong>Receive packages with little context and no clear start point. No single view of progress.</div>
+            <div class="card"><strong>Everyone</strong>Evidence goes stale when Go Live slips and nobody notices.</div>
+        </div>
+        <div class="big-box" style="margin-top:16px">
+            <strong>With LtC:</strong> one form with context pre-filled, an immediate &ldquo;evidence required / auto-compliant&rdquo; answer, a defined T-5 window, a visible 3-stage workflow, and re-opening only when delay makes evidence stale.
+        </div>
+    </div>
+</div>
+
+<!-- 3 EXPECTATIONS -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>3. What Each User Expects from LtC</h2>
+        <p>Three personas, plus triggers that support them</p>
+    </div>
+    <div class="slide-body">
+        <div class="grid3" style="margin-top:0">
+            <div class="card" style="border-top:4px solid #0056b3"><strong>ITAO / Delegate</strong><span class="quote">&ldquo;I open the form early, see my application details already filled in, and I am told straight away whether evidence is needed.&rdquo;</span></div>
+            <div class="card" style="border-top:4px solid #0284c7"><strong>KIG Operations</strong><span class="quote">&ldquo;I am asked only from T-5, only when verification is needed, with evidence and context in one place.&rdquo;</span></div>
+            <div class="card" style="border-top:4px solid #16a34a"><strong>Control Owner / Delegate</strong><span class="quote">&ldquo;I give the final decision with full history, and I set how long accepted evidence stays valid.&rdquo;</span></div>
+        </div>
+        <div class="grid2">
+            <div class="card">
+                <strong>Design rules</strong>
+                <ul>
+                    <li><b>Prepare early, verify late.</b></li>
+                    <li><b>Ask only what is needed.</b> Registry data is read-only.</li>
+                    <li><b>Show the outcome immediately.</b></li>
+                    <li><b>No unnecessary verification:</b> auto-compliant means Stages 2 and 3 are Not Required.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <strong>More design rules</strong>
+                <ul>
+                    <li><b>Rejection is actionable:</b> reason category and comment, then a fresh evidence package.</li>
+                    <li><b>Evidence expires only when it matters:</b> before Go Live, while in scope.</li>
+                    <li><b>History is never lost:</b> approvals, rejections, expired evidence, notifications.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 4 OVERVIEW -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>4. The Four User Journeys</h2>
+        <p>Each journey is led by a person. Scheduled and event triggers serve a journey, they are not journeys</p>
+    </div>
+    <div class="slide-body">
+        <table style="margin-top:0">
+            <thead><tr><th>Journey</th><th>Persona</th><th>Goal</th><th>Stories</th></tr></thead>
+            <tbody>
+                <tr><td><span class="journey-chip">J1</span>Tell me what PAM needs from my application</td><td>ITAO / Delegate</td><td>Know if the control applies and what to provide</td><td>S1, S2, S3, S4</td></tr>
+                <tr><td><span class="journey-chip">J2</span>Submit evidence and get it closed</td><td>ITAO, KIG Ops, Control Owner</td><td>Reach Compliant by T-5</td><td>S5, S6, S7</td></tr>
+                <tr><td><span class="journey-chip">J3</span>My evidence was rejected or expired</td><td>ITAO / Delegate</td><td>Resolve quickly with a fresh package</td><td>S6, S7</td></tr>
+                <tr><td><span class="journey-chip">J4</span>Go Live slips and evidence goes stale</td><td>Control Owner, ITAO</td><td>Re-attest only when it is still relevant</td><td>S8, S7</td></tr>
+            </tbody>
+        </table>
+        <div class="card" style="margin-top:16px">
+            <strong>Supporting triggers (no user needed)</strong>
+            <table style="margin-top:6px">
+                <thead><tr><th>Trigger</th><th>Serves</th><th>What the user sees</th></tr></thead>
+                <tbody>
+                    <tr><td>Scope evaluation (domain, profile, DEV/PRD, G358)</td><td>J1</td><td>The control appears only where it applies</td></tr>
+                    <tr><td>Evidence-rule evaluation</td><td>J1</td><td>&ldquo;Evidence required&rdquo; or &ldquo;auto-compliant&rdquo;</td></tr>
+                    <tr><td>T-5 gate</td><td>J2</td><td>KIG Ops is notified once, and the verification window opens</td></tr>
+                    <tr><td>Weekly reminder from T-5</td><td>J2</td><td>ITAO reminded while not Compliant (separate from the generic 7-day warning)</td></tr>
+                    <tr><td>Shelf-life expiry check</td><td>J3, J4</td><td>Non-Compliant (Pending Remediation) if expired before Go Live while in scope</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="slideJ1"></div>
+<div id="slideJ2"></div>
+<div id="slideJ3"></div>
+<div id="slideJ4"></div>
+
+<!-- 9 WORKFLOW AND RULES -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>9. The 3-Stage Workflow and Statuses</h2>
+        <p>Only Stages 2 and 3 are PAM verification</p>
+    </div>
+    <div class="slide-body">
+        <div class="stage-row">
+            <div class="stage" style="border-color:#3b82f6;background:#eff6ff"><h4>Stage 1: ITAO Sign-Off</h4>Attests the form and evidence.</div>
+            <div class="arrow">&rarr;</div>
+            <div class="stage" style="border-color:#7c3aed;background:#f5f3ff"><h4>Stage 2: KIG Ops</h4>Reviews from T-5. Approve or reject.</div>
+            <div class="arrow">&rarr;</div>
+            <div class="stage" style="border-color:#16a34a;background:#f0fdf4"><h4>Stage 3: Control Owner</h4>Final verification. Approve gives <b>Compliant</b>.</div>
+        </div>
+        <div class="grid3">
+            <div class="card"><strong>Statuses</strong>Control: <b>Compliant</b> or <b>Non-Compliant</b>. A Pending prefix is an annotation on Non-Compliant; Exception and Not applicable count as Compliant. Stages: Not Started, Pending, Approved, Rejected, Not Required. Verifier name, time, comments and attachments are kept.</div>
+            <div class="card"><strong>Auto-compliant</strong>Stages 2 and 3 show <span class="pill green">Not Required</span> with the reason in the audit trail. The control does not wait for reviewers.</div>
+            <div class="card"><strong>Rejection</strong>Any rejection gives <span class="pill red">Non-Compliant (Pending Remediation)</span>. If the Control Owner rejects after KIG approval, both earlier stages go back to Pending.</div>
+        </div>
+        <div class="card" style="margin-top:16px">
+            <strong>Rejection reason categories</strong>
+            <ul>
+                <li>Vendor owned application proof</li><li>Vendor hosting and root accounts proof</li><li>DWS identification</li><li>DBTPRM / VRM / Engagement ID</li><li>Server / CyberArk onboarding</li><li>Insufficient documentation for the classification claimed</li><li>Other (verifier comment)</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- FORM MOCKUP (preserved from pam.js prototype form) -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>Form Mockup &ndash; PAM Evidence Form</h2>
+        <p>Preserved from the prototype form (pam.js): manual inputs, read-only registry data and dynamic evidence guidance</p>
+    </div>
+    <div class="slide-body">
+        <div style="border:2px solid #9db8d9;border-radius:10px;background:#eff6ff;padding:16px">
+            <div style="font-weight:700;margin-bottom:12px">PAM Privileged Access Management (CyberArk Onboarding)</div>
+            <div class="grid2" style="margin-top:0">
+                <div class="card"><strong>Platform *</strong>&#9660; Windows / Unix / VMware</div>
+                <div class="card"><strong>Classification *</strong>&#9660; Filtered by linked licence<br><span class="small">On-Premise: DB Hosted, Vendor Hosted, Vendor Managed<br>Cloud: GCP Interactive, GCP Non-Interactive, GCP (Rehost)</span></div>
+            </div>
+            <div class="card" style="margin-top:12px"><strong>VRM ID / TPRM ID / Engagement ID</strong>[ e.g. VRM-123456, TPRM-789, ENG-123456 ] <span class="small">Mandatory when Classification = Vendor Hosted</span></div>
+            <div class="card" style="margin-top:12px"><strong>&#9660; Auto-populated application data (read-only, from NAR / registry)</strong>
+                <div class="grid3" style="margin-top:6px;font-size:.88rem">
+                    <div>Application Name</div><div>NAR ID (Instance_ID)</div><div>Application Server Mapping (Zero / Multiple / Not Applicable)</div>
+                    <div>MAS inScope (G235-1)</div><div>Is Critical (G270-4)</div><div>Hosting</div>
+                    <div>Vendor Name</div><div>Vendor Licensed App</div><div>Pure Desktop</div>
+                    <div>Production Date</div><div>Instance Life Status</div><div>IT Asset Type</div>
+                </div></div>
+            <div class="big-box warn" style="margin-top:12px"><strong>Evidence Requirements (dynamic):</strong> &ldquo;Select a Platform and Classification to see evidence requirements.&rdquo; After selection: the matching rule from the evidence matrix, or &ldquo;Auto-compliant, no evidence required&rdquo;.</div>
+            <div class="stage-row" style="margin-top:12px">
+                <div class="stage" style="border-color:#3b82f6;background:#fff"><h4>Workflow panel</h4>Stage 1 ITAO Sign-Off: <span class="pill green">Approved</span></div>
+                <div class="stage" style="border-color:#7c3aed;background:#fff"><h4>Stage 2 KIG Ops</h4><span class="pill amber">Pending</span> (opens at T-5)</div>
+                <div class="stage" style="border-color:#16a34a;background:#fff"><h4>Stage 3 Control Owner</h4><span class="pill">Not Started</span> &middot; Next required action: KIG Ops</div>
+            </div>
+            <div style="margin-top:12px"><span class="tag">Submit Evidence</span><span class="tag">Sign-off statement</span></div>
+        </div>
+    </div>
+</div>
+
+<!-- 10 EVIDENCE MATRIX -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>10. What Evidence Is Needed?</h2>
+        <p>Classification is filtered by the linked license: On-premise (DB Hosted, Vendor Hosted, Vendor Managed), Cloud (GCP Interactive, GCP Non-Interactive, GCP Rehost), both (all six)</p>
+    </div>
+    <div class="slide-body">
+        <table style="margin-top:0">
+            <thead><tr><th>Classification</th><th>Condition</th><th>Evidence</th></tr></thead>
+            <tbody>
+                <tr><td>Vendor Managed</td><td>Hosting contains &ldquo;GT P&rdquo;</td><td><span class="pill green">None, auto-compliant</span></td></tr>
+                <tr><td>Vendor Managed</td><td>Hosting does not contain &ldquo;GT P&rdquo;</td><td>Engagement ID, SCTP, IRQ process</td></tr>
+                <tr><td>Vendor Hosted</td><td>Hosting = Others</td><td>Proof of vendor hosting and root account management</td></tr>
+                <tr><td>DB Hosted</td><td>Zero servers + Third Party + Pure Desktop + VRM ID contains &ldquo;SG&rdquo;</td><td><span class="pill green">None, auto-compliant</span></td></tr>
+                <tr><td>Zero Servers</td><td>Business Unit = DWS</td><td>DWSTPRM ID and DWS team approval</td></tr>
+                <tr><td>Zero Servers</td><td>Business Unit not DWS</td><td>DBTPRM / VRM / Engagement ID and Coupa SCTP / IRQ, or CIO-1 approval</td></tr>
+                <tr><td>Multiple Servers</td><td>Unix</td><td>CyberArk / PAP Portal evidence for all in-scope servers, or manual delink details</td></tr>
+                <tr><td>Multiple Servers</td><td>Windows or VMware</td><td>CyberArk onboarding evidence, or manual delink details</td></tr>
+                <tr><td>GCP Non-Interactive</td><td>All</td><td><span class="pill green">None, auto-compliant</span></td></tr>
+                <tr><td>GCP Interactive</td><td>All</td><td>CyberArk onboarding proof; PSRS logs if EPA plugins used</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- 11 ROADMAP -->
+<div class="slide">
+    <div class="slide-header">
+        <h2>11. Roadmap and Proposed Jira Structure</h2>
+        <p>Epic &rarr; Feature &rarr; Stories, organised by journey</p>
+    </div>
+    <div class="slide-body">
+        <div class="card" style="margin-bottom:16px">
+            <strong>Implementation Roadmap</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px">
+                <span class="tag">Phase 1: Scope, form, classification, evidence rules (S1&ndash;S4)</span>
+                <span class="tag">Phase 2: T-5 timing and 3-stage workflow (S5&ndash;S6)</span>
+                <span class="tag">Phase 3: Notifications and shelf life (S7&ndash;S8)</span>
+            </div>
+        </div>
+        <div class="grid2" style="margin-top:0">
+            <div class="card" style="border-top:4px solid #16a34a">
+                <strong>Epic: RCTLDEF0001119 PAM control</strong>
+                <ul>
+                    <li><b>Feature A &ndash; Scope &amp; form:</b> S1 scope, S2 form and context, S3 classification by license</li>
+                    <li><b>Feature B &ndash; Evidence &amp; timing:</b> S4 evidence rules, S5 T-5 boundary</li>
+                </ul>
+            </div>
+            <div class="card" style="border-top:4px solid #7c3aed">
+                <strong>&nbsp;</strong>
+                <ul>
+                    <li><b>Feature C &ndash; Workflow:</b> S6 3-stage workflow</li>
+                    <li><b>Feature D &ndash; Notifications &amp; shelf life:</b> S7 notifications, S8 shelf life</li>
+                </ul>
+            </div>
+        </div>
+        <div class="big-box warn" style="margin-top:16px">
+            <strong>Open points:</strong> (1) how a user corrects wrong registry data when fields are read-only; (2) confirm Zero Servers rules (DWS vs non-DWS) with owners; (3) weekly reminder recipients; (4) can shelf life differ per classification; (5) T-5 reference date if Go Live changes after the window opens; (6) dbGRC / IRM number: IRC-CD-1001596 is used for now but is mapped to several controls, so a control-specific reference is needed.
+        </div>
+    </div>
+</div>
+
+</div>
+
+<script>
+const cell = (t, cls) => `<div class="sm-card ${cls || ''}">${t}</div>`;
+const lane = (t, small) => `<div class="sm-lane">${t}<small>${small}</small></div>`;
+const bb = (n, t) => `<div class="sm-backbone"><span>Step ${n}</span>${t}</div>`;
+
+function journeySlide(c) {
+  const n = c.steps.length;
+  let h = `<div class="slide"><div class="slide-header"><h2>${c.title}</h2><p>${c.sub}</p></div><div class="slide-body">`;
+  h += `<div class="actorbar"><div><b>Persona</b>${c.persona}</div><div><b>Goal</b>${c.goal}</div><div><b>Moment</b>${c.moment}</div><div><b>Stories</b>${c.stories}</div></div>`;
+  h += `<div class="sm-grid" style="grid-template-columns:150px repeat(${n},1fr)"><div class="sm-corner">Steps &rarr;<br/>Rows &darr;</div>` + c.steps.map((t, i) => bb(i + 1, t)).join('');
+  const R = [['User interaction', 'What the person does', 'interaction', ''], ['Information presented', 'What they see', 'info', 'db1'], ['Decision / action', 'What they decide', 'decision', 'qw'], ['Outcome', 'What they get', 'outcome', 'qw']];
+  R.forEach(r => { h += lane(r[0], r[1]) + c.rows[r[2]].map(t => cell(t, r[3])).join(''); });
+  h += '</div>';
+  h += '<div class="paths-title">Other paths</div><div class="grid3" style="margin-top:8px">' + c.paths.map(p => `<div class="sm-card ${p[1]}"><div class="ctitle">${p[0]}</div>${p[2]}</div>`).join('') + '</div>';
+  if (c.note) h += `<div class="big-box ${c.noteCls || ''}" style="margin-top:14px">${c.note}</div>`;
+  h += '</div></div>';
+  document.getElementById(c.mount).innerHTML = h;
+}
+
+journeySlide({
+  mount: 'slideJ1',
+  title: '5. J1 &ndash; Tell Me What PAM Needs from My Application',
+  sub: 'Know whether the control applies and exactly what to provide',
+  persona: 'ITAO / Delegate',
+  goal: 'Know the outcome: evidence required, or auto-compliant',
+  moment: 'The control appears on the application, well before T-5',
+  stories: 'S1, S2, S3, S4',
+  steps: ['Open the control', 'Review context', 'Pick Classification', 'Pick Platform and IDs', 'See the result'],
+  rows: {
+    interaction: ['Opens the application&rsquo;s controls and the PAM form', 'Reviews the pre-filled application details', 'Chooses a Classification', 'Chooses Platform; enters VRM / TPRM / Engagement ID if Vendor Hosted', 'Reads the outcome'],
+    info: ['PAM control with T-5 date and status. Form is open from the start of the lifecycle', 'Name, NAR ID, Server Mapping, MAS inScope, Is Critical, Hosting, Vendor, Pure Desktop, Production Date, status, IT Asset type (read-only)', 'Only values matching the linked license (On-premise, Cloud or both)', 'Platform (Windows, Unix, VMware) is mandatory. The ID is mandatory only for Vendor Hosted', '&ldquo;Auto-compliant&rdquo;, or &ldquo;Evidence required&rdquo; with exactly what to provide'],
+    decision: ['Opens the form', 'Confirms details are right', 'Selects the one that matches the hosting set-up', 'Completes the inputs', 'Signs off, or goes to J2 to attach evidence'],
+    outcome: ['Form available early', 'Context accepted. Wrong data is fixed at source, not here', 'No irrelevant choices', 'Form can be completed', 'Clear next step']
+  },
+  paths: [
+    ['Auto-compliant', 'qw', 'ITAO signs off. Stages 2 and 3 show <b>Not Required</b>, with the reason in the audit trail.'],
+    ['Not in scope', 'err', 'For example PRD in G358-5 or G358-6, External TPMA or Power Platform. The control is not shown.'],
+    ['Vendor Hosted without the ID', 'fail', 'The form cannot be completed until the ID is entered.']
+  ]
+});
+
+journeySlide({
+  mount: 'slideJ2',
+  title: '6. J2 &ndash; Submit Evidence and Get It Closed',
+  sub: 'ITAO, KIG Operations and the Control Owner take the package to Compliant',
+  persona: 'ITAO, then KIG Operations, then Control Owner',
+  goal: 'Compliant by T-5, or as soon as verified',
+  moment: 'The scenario requires evidence',
+  stories: 'S5, S6, S7',
+  steps: ['ITAO submits', 'T-5 window opens', 'KIG Ops verifies', 'Control Owner verifies', 'Compliant'],
+  rows: {
+    interaction: ['Uploads evidence and signs off (Stage 1)', 'Waits for T-5 if early', 'Opens the package (Stage 2)', 'Opens the package (Stage 3)', 'Everyone can see the progress'],
+    info: ['The expected evidence for the chosen scenario', 'KIG Ops gets a one-time notification. ITAO gets weekly reminders while not Compliant', 'Form data, evidence, workflow progress panel', 'Form data, evidence, KIG comments', 'Stage statuses, verifier, time, comments'],
+    decision: ['Submit before T-5 where possible', 'None', 'Approve or reject with a reason', 'Approve or reject with a reason', 'None'],
+    outcome: ['Package ready', 'Early submissions are available when the window opens', 'Approved goes on to Stage 3. Rejected goes to J3', 'Approved gives <b>Compliant</b>. Rejected goes to J3', 'Full audit trail']
+  },
+  paths: [
+    ['Evidence submitted early', 'db1', 'For example 8 weeks out. It waits, and KIG Ops is not expected to validate before T-5.'],
+    ['Control Owner rejects after KIG approval', 'fail', 'Both earlier stages go back to <b>Pending</b>. The package goes through again.'],
+    ['Auto-compliant', 'qw', 'No KIG Ops notification, and no verification work is created.']
+  ]
+});
+
+journeySlide({
+  mount: 'slideJ3',
+  title: '7. J3 &ndash; My Evidence Was Rejected or Expired',
+  sub: 'Understand the reason and submit a fresh evidence package',
+  persona: 'ITAO / Delegate',
+  goal: 'Resolve quickly and restart the workflow',
+  moment: 'A rejection or expiry notification arrives',
+  stories: 'S6, S7',
+  steps: ['Get the notification', 'Understand the reason', 'Fix the evidence', 'Resubmit'],
+  rows: {
+    interaction: ['Opens the control from the notification', 'Reads the reason', 'Prepares a fresh package', 'Resubmits'],
+    info: ['Control status is <b>Non-Compliant (Pending Remediation)</b>. Rejection category and comment, or the expiry date', 'Reason category: vendor proof, root accounts, DWS, DBTPRM / VRM / Engagement ID, CyberArk onboarding, insufficient documentation, or other', 'Previous package and history, read-only', 'Workflow progress panel restarts at Stage 1'],
+    decision: ['Opens the control', 'Decides what to correct', 'Attaches new evidence', 'Signs off'],
+    outcome: ['Knows what happened', 'Clear action', 'Complete package', 'Back in the 3-stage workflow, with the earlier history kept']
+  },
+  paths: [
+    ['Expiry after Go Live', 'err', 'The control is out of scope. It is <b>not</b> reopened and no notification is sent.'],
+    ['Rejected again', 'fail', 'Same loop. Each cycle is kept in the history.'],
+    ['Near T-5 or inside the window', 'db1', 'The resubmitted package goes to KIG Ops again, and weekly reminders continue.']
+  ]
+});
+
+journeySlide({
+  mount: 'slideJ4',
+  title: '8. J4 &ndash; Go Live Slips and Evidence Goes Stale',
+  sub: 'Shelf life applies only before Go Live, while the control is still in scope',
+  persona: 'Control Owner (policy), ITAO (action)',
+  goal: 'Evidence is current only when it still matters',
+  moment: 'Accepted evidence is close to its shelf-life end',
+  stories: 'S8, S7',
+  steps: ['Set shelf life', 'Get a warning', 'Evidence expires', 'Or Go Live happens first'],
+  rows: {
+    interaction: ['Control Owner sets the shelf life', 'ITAO receives an expiry reminder', 'ITAO submits fresh evidence', 'Nothing to do'],
+    info: ['Default 50 days, applied to accepted manual evidence', 'Expiry date and planned Go Live', 'Status <b>Non-Compliant (Pending Remediation)</b>. Old evidence and approvals archived', 'Control stays closed. It is out of scope after Go Live'],
+    decision: ['Confirm or change', 'Plan resubmission', 'Resubmit and go through the full workflow', 'None'],
+    outcome: ['Policy is clear', 'No surprise', 'Compliant again', 'Never reopened']
+  },
+  paths: [
+    ['Go Live within shelf life', 'qw', 'For example accepted 1 Jan, Go Live 25 Jan. The control stays closed.'],
+    ['Go Live postponed past expiry', 'fail', 'For example expiry 20 Feb, Go Live 10 Mar. The control reopens to Non-Compliant (Pending Remediation).'],
+    ['Two postponements', 'db1', 'Two evidence cycles. Earlier evidence and approvals remain visible for audit.']
+  ]
+});
+</script>
+</body>
+</html>
